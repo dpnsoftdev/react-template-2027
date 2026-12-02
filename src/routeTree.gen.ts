@@ -10,11 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders/index'
+import { Route as Authenticated403RouteImport } from './routes/_authenticated/403'
+import { Route as AuthenticatedBuyerRouteImport } from './routes/_authenticated/buyer'
+import { Route as AuthenticatedSupplierRouteImport } from './routes/_authenticated/supplier'
+import { Route as PublicLoginRouteImport } from './routes/_public/login'
+import { Route as PublicRegisterRouteImport } from './routes/_public/register'
+import { Route as AuthenticatedBuyerIndexRouteImport } from './routes/_authenticated/buyer/index'
+import { Route as AuthenticatedBuyerOrdersRouteImport } from './routes/_authenticated/buyer/orders'
+import { Route as AuthenticatedBuyerOverviewRouteImport } from './routes/_authenticated/buyer/overview'
+import { Route as AuthenticatedBuyerTrackingRouteImport } from './routes/_authenticated/buyer/tracking'
+import { Route as AuthenticatedSupplierIndexRouteImport } from './routes/_authenticated/supplier/index'
+import { Route as AuthenticatedSupplierFulfillmentRouteImport } from './routes/_authenticated/supplier/fulfillment'
+import { Route as AuthenticatedSupplierOverviewRouteImport } from './routes/_authenticated/supplier/overview'
+import { Route as AuthenticatedSupplierShipmentsRouteImport } from './routes/_authenticated/supplier/shipments'
 
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicRoute = PublicRouteImport.update({
+  id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -22,41 +39,182 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedOrdersIndexRoute =
-  AuthenticatedOrdersIndexRouteImport.update({
-    id: '/orders/',
-    path: '/orders/',
-    getParentRoute: () => AuthenticatedRoute,
+const Authenticated403Route = Authenticated403RouteImport.update({
+  id: '/403',
+  path: '/403',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBuyerRoute = AuthenticatedBuyerRouteImport.update({
+  id: '/buyer',
+  path: '/buyer',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedSupplierRoute = AuthenticatedSupplierRouteImport.update({
+  id: '/supplier',
+  path: '/supplier',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const PublicLoginRoute = PublicLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicRegisterRoute = PublicRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AuthenticatedBuyerIndexRoute = AuthenticatedBuyerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedBuyerRoute,
+} as any)
+const AuthenticatedBuyerOrdersRoute =
+  AuthenticatedBuyerOrdersRouteImport.update({
+    id: '/orders',
+    path: '/orders',
+    getParentRoute: () => AuthenticatedBuyerRoute,
+  } as any)
+const AuthenticatedBuyerOverviewRoute =
+  AuthenticatedBuyerOverviewRouteImport.update({
+    id: '/overview',
+    path: '/overview',
+    getParentRoute: () => AuthenticatedBuyerRoute,
+  } as any)
+const AuthenticatedBuyerTrackingRoute =
+  AuthenticatedBuyerTrackingRouteImport.update({
+    id: '/tracking',
+    path: '/tracking',
+    getParentRoute: () => AuthenticatedBuyerRoute,
+  } as any)
+const AuthenticatedSupplierIndexRoute =
+  AuthenticatedSupplierIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedSupplierRoute,
+  } as any)
+const AuthenticatedSupplierFulfillmentRoute =
+  AuthenticatedSupplierFulfillmentRouteImport.update({
+    id: '/fulfillment',
+    path: '/fulfillment',
+    getParentRoute: () => AuthenticatedSupplierRoute,
+  } as any)
+const AuthenticatedSupplierOverviewRoute =
+  AuthenticatedSupplierOverviewRouteImport.update({
+    id: '/overview',
+    path: '/overview',
+    getParentRoute: () => AuthenticatedSupplierRoute,
+  } as any)
+const AuthenticatedSupplierShipmentsRoute =
+  AuthenticatedSupplierShipmentsRouteImport.update({
+    id: '/shipments',
+    path: '/shipments',
+    getParentRoute: () => AuthenticatedSupplierRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
-  '/orders/': typeof AuthenticatedOrdersIndexRoute
+  '/403': typeof Authenticated403Route
+  '/buyer': typeof AuthenticatedBuyerRouteWithChildren
+  '/supplier': typeof AuthenticatedSupplierRouteWithChildren
+  '/login': typeof PublicLoginRoute
+  '/register': typeof PublicRegisterRoute
+  '/buyer/orders': typeof AuthenticatedBuyerOrdersRoute
+  '/buyer/overview': typeof AuthenticatedBuyerOverviewRoute
+  '/buyer/tracking': typeof AuthenticatedBuyerTrackingRoute
+  '/supplier/fulfillment': typeof AuthenticatedSupplierFulfillmentRoute
+  '/supplier/overview': typeof AuthenticatedSupplierOverviewRoute
+  '/supplier/shipments': typeof AuthenticatedSupplierShipmentsRoute
+  '/buyer/': typeof AuthenticatedBuyerIndexRoute
+  '/supplier/': typeof AuthenticatedSupplierIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
-  '/orders': typeof AuthenticatedOrdersIndexRoute
+  '/403': typeof Authenticated403Route
+  '/login': typeof PublicLoginRoute
+  '/register': typeof PublicRegisterRoute
+  '/buyer/orders': typeof AuthenticatedBuyerOrdersRoute
+  '/buyer/overview': typeof AuthenticatedBuyerOverviewRoute
+  '/buyer/tracking': typeof AuthenticatedBuyerTrackingRoute
+  '/supplier/fulfillment': typeof AuthenticatedSupplierFulfillmentRoute
+  '/supplier/overview': typeof AuthenticatedSupplierOverviewRoute
+  '/supplier/shipments': typeof AuthenticatedSupplierShipmentsRoute
+  '/buyer': typeof AuthenticatedBuyerIndexRoute
+  '/supplier': typeof AuthenticatedSupplierIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_public': typeof PublicRouteWithChildren
+  '/_authenticated/403': typeof Authenticated403Route
+  '/_authenticated/buyer': typeof AuthenticatedBuyerRouteWithChildren
+  '/_authenticated/supplier': typeof AuthenticatedSupplierRouteWithChildren
+  '/_public/login': typeof PublicLoginRoute
+  '/_public/register': typeof PublicRegisterRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
-  '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
+  '/_authenticated/buyer/orders': typeof AuthenticatedBuyerOrdersRoute
+  '/_authenticated/buyer/overview': typeof AuthenticatedBuyerOverviewRoute
+  '/_authenticated/buyer/tracking': typeof AuthenticatedBuyerTrackingRoute
+  '/_authenticated/supplier/fulfillment': typeof AuthenticatedSupplierFulfillmentRoute
+  '/_authenticated/supplier/overview': typeof AuthenticatedSupplierOverviewRoute
+  '/_authenticated/supplier/shipments': typeof AuthenticatedSupplierShipmentsRoute
+  '/_authenticated/buyer/': typeof AuthenticatedBuyerIndexRoute
+  '/_authenticated/supplier/': typeof AuthenticatedSupplierIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/orders/'
+  fullPaths:
+    | '/'
+    | '/403'
+    | '/buyer'
+    | '/supplier'
+    | '/login'
+    | '/register'
+    | '/buyer/orders'
+    | '/buyer/overview'
+    | '/buyer/tracking'
+    | '/supplier/fulfillment'
+    | '/supplier/overview'
+    | '/supplier/shipments'
+    | '/buyer/'
+    | '/supplier/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/orders'
+  to:
+    | '/'
+    | '/403'
+    | '/login'
+    | '/register'
+    | '/buyer/orders'
+    | '/buyer/overview'
+    | '/buyer/tracking'
+    | '/supplier/fulfillment'
+    | '/supplier/overview'
+    | '/supplier/shipments'
+    | '/buyer'
+    | '/supplier'
   id:
     | '__root__'
     | '/_authenticated'
+    | '/_public'
+    | '/_authenticated/403'
+    | '/_authenticated/buyer'
+    | '/_authenticated/supplier'
+    | '/_public/login'
+    | '/_public/register'
     | '/_authenticated/'
-    | '/_authenticated/orders/'
+    | '/_authenticated/buyer/orders'
+    | '/_authenticated/buyer/overview'
+    | '/_authenticated/buyer/tracking'
+    | '/_authenticated/supplier/fulfillment'
+    | '/_authenticated/supplier/overview'
+    | '/_authenticated/supplier/shipments'
+    | '/_authenticated/buyer/'
+    | '/_authenticated/supplier/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  PublicRoute: typeof PublicRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -68,6 +226,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/': {
       id: '/_authenticated/'
       path: '/'
@@ -75,32 +240,170 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/orders/': {
-      id: '/_authenticated/orders/'
-      path: '/orders'
-      fullPath: '/orders/'
-      preLoaderRoute: typeof AuthenticatedOrdersIndexRouteImport
+    '/_authenticated/403': {
+      id: '/_authenticated/403'
+      path: '/403'
+      fullPath: '/403'
+      preLoaderRoute: typeof Authenticated403RouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/buyer': {
+      id: '/_authenticated/buyer'
+      path: '/buyer'
+      fullPath: '/buyer'
+      preLoaderRoute: typeof AuthenticatedBuyerRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/supplier': {
+      id: '/_authenticated/supplier'
+      path: '/supplier'
+      fullPath: '/supplier'
+      preLoaderRoute: typeof AuthenticatedSupplierRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_public/login': {
+      id: '/_public/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof PublicLoginRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/register': {
+      id: '/_public/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof PublicRegisterRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_authenticated/buyer/': {
+      id: '/_authenticated/buyer/'
+      path: '/'
+      fullPath: '/buyer/'
+      preLoaderRoute: typeof AuthenticatedBuyerIndexRouteImport
+      parentRoute: typeof AuthenticatedBuyerRoute
+    }
+    '/_authenticated/buyer/orders': {
+      id: '/_authenticated/buyer/orders'
+      path: '/orders'
+      fullPath: '/buyer/orders'
+      preLoaderRoute: typeof AuthenticatedBuyerOrdersRouteImport
+      parentRoute: typeof AuthenticatedBuyerRoute
+    }
+    '/_authenticated/buyer/overview': {
+      id: '/_authenticated/buyer/overview'
+      path: '/overview'
+      fullPath: '/buyer/overview'
+      preLoaderRoute: typeof AuthenticatedBuyerOverviewRouteImport
+      parentRoute: typeof AuthenticatedBuyerRoute
+    }
+    '/_authenticated/buyer/tracking': {
+      id: '/_authenticated/buyer/tracking'
+      path: '/tracking'
+      fullPath: '/buyer/tracking'
+      preLoaderRoute: typeof AuthenticatedBuyerTrackingRouteImport
+      parentRoute: typeof AuthenticatedBuyerRoute
+    }
+    '/_authenticated/supplier/': {
+      id: '/_authenticated/supplier/'
+      path: '/'
+      fullPath: '/supplier/'
+      preLoaderRoute: typeof AuthenticatedSupplierIndexRouteImport
+      parentRoute: typeof AuthenticatedSupplierRoute
+    }
+    '/_authenticated/supplier/fulfillment': {
+      id: '/_authenticated/supplier/fulfillment'
+      path: '/fulfillment'
+      fullPath: '/supplier/fulfillment'
+      preLoaderRoute: typeof AuthenticatedSupplierFulfillmentRouteImport
+      parentRoute: typeof AuthenticatedSupplierRoute
+    }
+    '/_authenticated/supplier/overview': {
+      id: '/_authenticated/supplier/overview'
+      path: '/overview'
+      fullPath: '/supplier/overview'
+      preLoaderRoute: typeof AuthenticatedSupplierOverviewRouteImport
+      parentRoute: typeof AuthenticatedSupplierRoute
+    }
+    '/_authenticated/supplier/shipments': {
+      id: '/_authenticated/supplier/shipments'
+      path: '/shipments'
+      fullPath: '/supplier/shipments'
+      preLoaderRoute: typeof AuthenticatedSupplierShipmentsRouteImport
+      parentRoute: typeof AuthenticatedSupplierRoute
     }
   }
 }
 
+interface AuthenticatedBuyerRouteChildren {
+  AuthenticatedBuyerOrdersRoute: typeof AuthenticatedBuyerOrdersRoute
+  AuthenticatedBuyerOverviewRoute: typeof AuthenticatedBuyerOverviewRoute
+  AuthenticatedBuyerTrackingRoute: typeof AuthenticatedBuyerTrackingRoute
+  AuthenticatedBuyerIndexRoute: typeof AuthenticatedBuyerIndexRoute
+}
+
+const AuthenticatedBuyerRouteChildren: AuthenticatedBuyerRouteChildren = {
+  AuthenticatedBuyerOrdersRoute: AuthenticatedBuyerOrdersRoute,
+  AuthenticatedBuyerOverviewRoute: AuthenticatedBuyerOverviewRoute,
+  AuthenticatedBuyerTrackingRoute: AuthenticatedBuyerTrackingRoute,
+  AuthenticatedBuyerIndexRoute: AuthenticatedBuyerIndexRoute,
+}
+
+const AuthenticatedBuyerRouteWithChildren =
+  AuthenticatedBuyerRoute._addFileChildren(AuthenticatedBuyerRouteChildren)
+
+interface AuthenticatedSupplierRouteChildren {
+  AuthenticatedSupplierFulfillmentRoute: typeof AuthenticatedSupplierFulfillmentRoute
+  AuthenticatedSupplierOverviewRoute: typeof AuthenticatedSupplierOverviewRoute
+  AuthenticatedSupplierShipmentsRoute: typeof AuthenticatedSupplierShipmentsRoute
+  AuthenticatedSupplierIndexRoute: typeof AuthenticatedSupplierIndexRoute
+}
+
+const AuthenticatedSupplierRouteChildren: AuthenticatedSupplierRouteChildren = {
+  AuthenticatedSupplierFulfillmentRoute: AuthenticatedSupplierFulfillmentRoute,
+  AuthenticatedSupplierOverviewRoute: AuthenticatedSupplierOverviewRoute,
+  AuthenticatedSupplierShipmentsRoute: AuthenticatedSupplierShipmentsRoute,
+  AuthenticatedSupplierIndexRoute: AuthenticatedSupplierIndexRoute,
+}
+
+const AuthenticatedSupplierRouteWithChildren =
+  AuthenticatedSupplierRoute._addFileChildren(
+    AuthenticatedSupplierRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
+  Authenticated403Route: typeof Authenticated403Route
+  AuthenticatedBuyerRoute: typeof AuthenticatedBuyerRouteWithChildren
+  AuthenticatedSupplierRoute: typeof AuthenticatedSupplierRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-  AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  Authenticated403Route: Authenticated403Route,
+  AuthenticatedBuyerRoute: AuthenticatedBuyerRouteWithChildren,
+  AuthenticatedSupplierRoute: AuthenticatedSupplierRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
-  AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface PublicRouteChildren {
+  PublicLoginRoute: typeof PublicLoginRoute
+  PublicRegisterRoute: typeof PublicRegisterRoute
+}
+
+const PublicRouteChildren: PublicRouteChildren = {
+  PublicLoginRoute: PublicLoginRoute,
+  PublicRegisterRoute: PublicRegisterRoute,
+}
+
+const PublicRouteWithChildren =
+  PublicRoute._addFileChildren(PublicRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  PublicRoute: PublicRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,20 @@
+import { createRouter } from '@tanstack/react-router'
+import { useAuthStore } from '@/features/auth'
+import { queryClient } from '@/lib/queryClient'
+import { routeTree } from '@/routeTree.gen'
+
+export const router = createRouter({
+  routeTree,
+  context: {
+    queryClient,
+    auth: useAuthStore.getState(),
+  },
+  defaultPreload: 'intent',
+  defaultPreloadStaleTime: 0,
+})
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}

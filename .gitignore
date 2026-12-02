@@ -1,5 +1,6 @@
-# Project Knowledge Base
+# Copilot/Project Knowledge Base
 .github/*
+docs/*
 
 # Logs
 logs
@@ -21,10 +22,10 @@ coverage
 # TanStack Router cache
 .tanstack
 
-# TypeScript build info (sinh ra từ tsconfig.app.json / tsconfig.node.json)
+# TypeScript build info
 *.tsbuildinfo
 
-# Environment variables (giữ lại file mẫu .env.example)
+# Environment variables
 .env
 .env.*
 !.env.example

@@ -1,0 +1,41 @@
+import { z } from 'zod'
+
+export const RoleSchema = z.enum(['SystemAdmin', 'Buyer', 'Supplier'])
+
+export const WorkspaceRoleSchema = z.enum(['Buyer', 'Supplier'])
+
+export const UserSchema = z.object({
+  id: z.string(),
+  username: z.string(),
+  name: z.string(),
+  email: z.email(),
+  role: RoleSchema,
+})
+
+export const AuthTokensSchema = z.object({
+  accessToken: z.string().min(1),
+  refreshToken: z.string().min(1),
+  expiresAt: z.number().int().positive(),
+})
+
+export const AuthSessionSchema = z.object({
+  user: UserSchema,
+  tokens: AuthTokensSchema,
+})
+
+export const LoginInputSchema = z.object({
+  username: z.string().trim().min(1, 'Username is required'),
+  password: z.string().min(1, 'Password is required'),
+})
+
+export const LoginSearchSchema = z.object({
+  redirect: z.string().optional().catch(undefined),
+})
+
+export type Role = z.infer<typeof RoleSchema>
+export type WorkspaceRole = z.infer<typeof WorkspaceRoleSchema>
+export type User = z.infer<typeof UserSchema>
+export type AuthTokens = z.infer<typeof AuthTokensSchema>
+export type AuthSession = z.infer<typeof AuthSessionSchema>
+export type LoginInput = z.infer<typeof LoginInputSchema>
+export type LoginSearch = z.infer<typeof LoginSearchSchema>
