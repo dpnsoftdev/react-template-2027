@@ -1,9 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@unocss/reset/tailwind.css";
-import "virtual:uno.css";
 import { App } from "@/App";
 import { useAuthStore } from "@/features/auth";
+import "./index.css";
 
 useAuthStore.getState().initAuth();
 

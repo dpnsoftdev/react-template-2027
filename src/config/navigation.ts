@@ -1,52 +1,111 @@
-import type { WorkspaceRole } from '@/features/auth'
+import {
+  Building2,
+  ClipboardCheck,
+  FileSpreadsheet,
+  LayoutDashboard,
+  MapPin,
+  ShoppingBag,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
+
+import type { WorkspaceRole } from "@/features/auth";
 
 export type NavRoutePath =
-  | '/buyer/overview'
-  | '/buyer/orders'
-  | '/buyer/tracking'
-  | '/supplier/overview'
-  | '/supplier/fulfillment'
-  | '/supplier/shipments'
+  | "/buyer/overview"
+  | "/buyer/orders"
+  | "/buyer/tracking"
+  | "/buyer/templates/standard"
+  | "/buyer/templates/custom"
+  | "/buyer/suppliers"
+  | "/supplier/overview"
+  | "/supplier/fulfillment"
+  | "/supplier/shipments";
 
-export interface NavItem {
-  label: string
-  to: NavRoutePath
-  icon: string
+export interface NavChildItem {
+  label: string;
+  to: NavRoutePath;
 }
 
-export const NAV_ITEMS_BY_ROLE: Record<WorkspaceRole, NavItem[]> = {
+export interface NavItem {
+  label: string;
+  icon: LucideIcon;
+  to?: NavRoutePath;
+  children?: NavChildItem[];
+}
+
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+export const NAV_GROUPS_BY_ROLE: Record<WorkspaceRole, NavGroup[]> = {
   Buyer: [
     {
-      label: 'Buyer Overview',
-      to: '/buyer/overview',
-      icon: 'i-lucide-layout-dashboard',
+      label: "Buyer Portal",
+      items: [
+        {
+          label: "Buyer Overview",
+          to: "/buyer/overview",
+          icon: LayoutDashboard,
+        },
+        {
+          label: "My Orders",
+          to: "/buyer/orders",
+          icon: ShoppingBag,
+        },
+        {
+          label: "Shipment Tracking",
+          to: "/buyer/tracking",
+          icon: MapPin,
+        },
+      ],
     },
     {
-      label: 'My Orders',
-      to: '/buyer/orders',
-      icon: 'i-lucide-shopping-bag',
-    },
-    {
-      label: 'Shipment Tracking',
-      to: '/buyer/tracking',
-      icon: 'i-lucide-map-pin',
+      label: "Management",
+      items: [
+        {
+          label: "Tracking Templates",
+          icon: FileSpreadsheet,
+          children: [
+            {
+              label: "Standard Templates",
+              to: "/buyer/templates/standard",
+            },
+            {
+              label: "Custom Templates",
+              to: "/buyer/templates/custom",
+            },
+          ],
+        },
+        {
+          label: "Suppliers",
+          to: "/buyer/suppliers",
+          icon: Building2,
+        },
+      ],
     },
   ],
   Supplier: [
     {
-      label: 'Supplier Overview',
-      to: '/supplier/overview',
-      icon: 'i-lucide-layout-dashboard',
-    },
-    {
-      label: 'Order Fulfillment',
-      to: '/supplier/fulfillment',
-      icon: 'i-lucide-clipboard-check',
-    },
-    {
-      label: 'Dispatch & Shipments',
-      to: '/supplier/shipments',
-      icon: 'i-lucide-truck',
+      label: "Supplier Portal",
+      items: [
+        {
+          label: "Supplier Overview",
+          to: "/supplier/overview",
+          icon: LayoutDashboard,
+        },
+        {
+          label: "Order Fulfillment",
+          to: "/supplier/fulfillment",
+          icon: ClipboardCheck,
+        },
+        {
+          label: "Dispatch & Shipments",
+          to: "/supplier/shipments",
+          icon: Truck,
+        },
+      ],
     },
   ],
-}
+};

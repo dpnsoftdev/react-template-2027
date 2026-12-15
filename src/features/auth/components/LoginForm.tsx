@@ -1,5 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { AlertCircle, Lock, LogIn, User } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { useAppForm } from "@/components/ui/form";
+import { Separator } from "@/components/ui/separator";
 import { DEMO_CREDENTIALS } from "@/features/auth/api/mockAuth";
 import { LoginInputSchema } from "@/features/auth/schemas/authSchemas";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
@@ -31,65 +36,55 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
   const navigate = useNavigate();
   const router = useRouter();
 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setErrorMessage(null);
+  const form = useAppForm({
+    defaultValues: {
+      username: "",
+      password: "",
+    },
+    validators: {
+      onSubmit: LoginInputSchema,
+    },
+    onSubmit: async ({ value }) => {
+      setErrorMessage(null);
 
-    const validation = LoginInputSchema.safeParse({ username, password });
-    if (!validation.success) {
-      setErrorMessage(
-        validation.error.issues[0]?.message ??
-          "Please enter valid credentials.",
-      );
-      return;
-    }
+      try {
+        const session = await login(value.username.trim(), value.password);
 
-    setIsSubmitting(true);
-    try {
-      const session = await login(
-        validation.data.username,
-        validation.data.password,
-      );
-
-      router.update({
-        context: {
-          ...router.options.context,
-          auth: useAuthStore.getState(),
-        },
-      });
-
-      if (isSafeRedirect(redirectTo)) {
-        router.history.replace(redirectTo);
-        await router.load();
-      } else {
-        await navigate({
-          to: getDefaultRouteByRole(session.user.role),
-          replace: true,
+        router.update({
+          context: {
+            ...router.options.context,
+            auth: useAuthStore.getState(),
+          },
         });
+
+        if (isSafeRedirect(redirectTo)) {
+          router.history.replace(redirectTo);
+          await router.load();
+        } else {
+          await navigate({
+            to: getDefaultRouteByRole(session.user.role),
+            replace: true,
+          });
+        }
+      } catch (error) {
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : "Unable to sign in. Please check your credentials.",
+        );
       }
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Unable to sign in. Please check your credentials.",
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+    },
+  });
 
   return (
-    <div className="card-panel p-8 shadow-md">
+    <div className="rounded-xl border border-border bg-card p-8 text-card-foreground shadow-md">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Sign in
         </h1>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-muted-foreground">
           Enter your account credentials to access your role dashboard.
         </p>
       </div>
@@ -97,124 +92,110 @@ export function LoginForm({ redirectTo }: LoginFormProps) {
       {errorMessage ? (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700"
+          className="mb-5 flex items-start gap-2.5 rounded-lg border border-utility-red-border bg-destructive-subtle px-3.5 py-3 text-sm text-destructive-subtle-foreground"
         >
-          <span
-            className="i-lucide-alert-circle text-base shrink-0 mt-0.5"
-            aria-hidden="true"
-          />
+          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>{errorMessage}</span>
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <div>
-          <label
-            htmlFor="login-username"
-            className="block text-sm font-medium text-slate-700 mb-1.5"
-          >
-            Username
-          </label>
-          <div className="relative">
-            <span
-              className="i-lucide-user text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="login-username"
-              name="username"
-              type="text"
-              autoComplete="username"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              placeholder="buyer, supplier, or admin"
-              disabled={isSubmitting}
-              className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-50"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="login-password"
-            className="block text-sm font-medium text-slate-700 mb-1.5"
-          >
-            Password
-          </label>
-          <div className="relative">
-            <span
-              className="i-lucide-lock text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter your password"
-              disabled={isSubmitting}
-              className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-50"
-            />
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="btn-primary w-full py-2.5 cursor-pointer"
-        >
-          {isSubmitting ? (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          void form.handleSubmit();
+        }}
+        className="space-y-4"
+        noValidate
+      >
+        <form.Subscribe selector={(state) => state.isSubmitting}>
+          {(isSubmitting) => (
             <>
-              <span
-                className="i-lucide-loader-2 text-base animate-spin"
-                aria-hidden="true"
-              />
-              <span>Signing in...</span>
-            </>
-          ) : (
-            <>
-              <span className="i-lucide-log-in text-base" aria-hidden="true" />
-              <span>Sign In</span>
+              <form.AppField name="username">
+                {(field) => (
+                  <field.TextField
+                    id="login-username"
+                    label="Username"
+                    type="text"
+                    autoComplete="username"
+                    placeholder="buyer, supplier, or admin"
+                    leftIcon={<User aria-hidden="true" />}
+                    disabled={isSubmitting}
+                    required
+                  />
+                )}
+              </form.AppField>
+
+              <form.AppField name="password">
+                {(field) => (
+                  <field.TextField
+                    id="login-password"
+                    label="Password"
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Enter your password"
+                    leftIcon={<Lock aria-hidden="true" />}
+                    disabled={isSubmitting}
+                    required
+                  />
+                )}
+              </form.AppField>
+
+              <form.AppForm>
+                <form.SubmitButton
+                  size="lg"
+                  className="w-full"
+                  loadingText="Signing in..."
+                >
+                  <LogIn aria-hidden="true" />
+                  <span>Sign In</span>
+                </form.SubmitButton>
+              </form.AppForm>
             </>
           )}
-        </button>
+        </form.Subscribe>
       </form>
 
-      <div className="mt-6 pt-5 border-t border-slate-200">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+      <Separator className="my-6" />
+
+      <div>
+        <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Demo Accounts (Quick Fill)
         </p>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {DEMO_CREDENTIALS.map((account) => (
-            <button
-              key={account.username}
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => {
-                setUsername(account.username);
-                setPassword(account.password);
-                setErrorMessage(null);
-              }}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left transition-colors hover:border-blue-300 hover:bg-blue-50/50 cursor-pointer disabled:opacity-50"
-            >
-              <span className="block text-xs font-semibold text-slate-900">
-                {account.role}
-              </span>
-              <span className="block text-xs text-slate-500 mt-0.5">
-                {account.username} / {account.password}
-              </span>
-            </button>
-          ))}
-        </div>
+        <form.Subscribe selector={(state) => state.isSubmitting}>
+          {(isSubmitting) => (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {DEMO_CREDENTIALS.map((account) => (
+                <Button
+                  key={account.username}
+                  type="button"
+                  variant="outline"
+                  disabled={isSubmitting}
+                  onClick={() => {
+                    form.setFieldValue("username", account.username);
+                    form.setFieldValue("password", account.password);
+                    setErrorMessage(null);
+                  }}
+                  className="h-auto flex-col items-start gap-0.5 bg-muted/60 px-3 py-2 text-left hover:border-primary/40 hover:bg-primary-subtle/60"
+                >
+                  <span className="text-xs font-semibold text-foreground">
+                    {account.role}
+                  </span>
+                  <span className="text-xs font-normal text-muted-foreground">
+                    {account.username} / {account.password}
+                  </span>
+                </Button>
+              ))}
+            </div>
+          )}
+        </form.Subscribe>
       </div>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         Don&apos;t have an account?{" "}
         <Link
           to="/register"
-          className="font-medium text-blue-600 hover:text-blue-700 hover:underline"
+          className="font-medium text-primary underline-offset-4 hover:underline"
         >
           Create an account
         </Link>

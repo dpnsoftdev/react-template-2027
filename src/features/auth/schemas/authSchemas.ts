@@ -28,6 +28,14 @@ export const LoginInputSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 })
 
+export const RegisterInputSchema = z.object({
+  fullName: z.string().trim().min(1, 'Full name is required'),
+  username: z.string().trim().min(2, 'Username must be at least 2 characters'),
+  email: z.email('Please enter a valid work email'),
+  role: WorkspaceRoleSchema,
+  password: z.string().min(6, 'Password must be at least 6 characters'),
+})
+
 export const LoginSearchSchema = z.object({
   redirect: z.string().optional().catch(undefined),
 })
@@ -38,4 +46,5 @@ export type User = z.infer<typeof UserSchema>
 export type AuthTokens = z.infer<typeof AuthTokensSchema>
 export type AuthSession = z.infer<typeof AuthSessionSchema>
 export type LoginInput = z.infer<typeof LoginInputSchema>
+export type RegisterInput = z.infer<typeof RegisterInputSchema>
 export type LoginSearch = z.infer<typeof LoginSearchSchema>

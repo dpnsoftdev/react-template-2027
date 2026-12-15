@@ -1,0 +1,533 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/roboto-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Typography */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono:
+    "Roboto Mono Variable", "Roboto Mono", ui-monospace, SFMono-Regular,
+    monospace;
+
+  /* Spacing (Tailwind 4px base scale: spacing/0 = 0px → spacing/24 = 96px) */
+  --spacing: 0.25rem;
+
+  /* Base */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-body: var(--body);
+  --color-placeholder: var(--placeholder);
+
+  /* Brand · Evergreen (Primary) */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-subtle-foreground: var(--primary-subtle-foreground);
+
+  /* Brand · Volt (Highlight) */
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-subtle: var(--highlight-subtle);
+  --color-highlight-subtle-foreground: var(--highlight-subtle-foreground);
+
+  /* Surfaces */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Neutral roles */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+
+  /* Status */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
+
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+
+  /* Border, ring & overlay */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Chart 1 → 8 */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+
+  /* Utility · 15 hues × 4 roles (badges, tags, avatars & accents) */
+  --color-utility-gray-subtle: var(--utility-gray-subtle);
+  --color-utility-gray-border: var(--utility-gray-border);
+  --color-utility-gray-foreground: var(--utility-gray-foreground);
+  --color-utility-gray-solid: var(--utility-gray-solid);
+
+  --color-utility-evergreen-subtle: var(--utility-evergreen-subtle);
+  --color-utility-evergreen-border: var(--utility-evergreen-border);
+  --color-utility-evergreen-foreground: var(--utility-evergreen-foreground);
+  --color-utility-evergreen-solid: var(--utility-evergreen-solid);
+
+  --color-utility-volt-subtle: var(--utility-volt-subtle);
+  --color-utility-volt-border: var(--utility-volt-border);
+  --color-utility-volt-foreground: var(--utility-volt-foreground);
+  --color-utility-volt-solid: var(--utility-volt-solid);
+
+  --color-utility-red-subtle: var(--utility-red-subtle);
+  --color-utility-red-border: var(--utility-red-border);
+  --color-utility-red-foreground: var(--utility-red-foreground);
+  --color-utility-red-solid: var(--utility-red-solid);
+
+  --color-utility-orange-subtle: var(--utility-orange-subtle);
+  --color-utility-orange-border: var(--utility-orange-border);
+  --color-utility-orange-foreground: var(--utility-orange-foreground);
+  --color-utility-orange-solid: var(--utility-orange-solid);
+
+  --color-utility-amber-subtle: var(--utility-amber-subtle);
+  --color-utility-amber-border: var(--utility-amber-border);
+  --color-utility-amber-foreground: var(--utility-amber-foreground);
+  --color-utility-amber-solid: var(--utility-amber-solid);
+
+  --color-utility-yellow-subtle: var(--utility-yellow-subtle);
+  --color-utility-yellow-border: var(--utility-yellow-border);
+  --color-utility-yellow-foreground: var(--utility-yellow-foreground);
+  --color-utility-yellow-solid: var(--utility-yellow-solid);
+
+  --color-utility-green-subtle: var(--utility-green-subtle);
+  --color-utility-green-border: var(--utility-green-border);
+  --color-utility-green-foreground: var(--utility-green-foreground);
+  --color-utility-green-solid: var(--utility-green-solid);
+
+  --color-utility-teal-subtle: var(--utility-teal-subtle);
+  --color-utility-teal-border: var(--utility-teal-border);
+  --color-utility-teal-foreground: var(--utility-teal-foreground);
+  --color-utility-teal-solid: var(--utility-teal-solid);
+
+  --color-utility-sky-subtle: var(--utility-sky-subtle);
+  --color-utility-sky-border: var(--utility-sky-border);
+  --color-utility-sky-foreground: var(--utility-sky-foreground);
+  --color-utility-sky-solid: var(--utility-sky-solid);
+
+  --color-utility-blue-subtle: var(--utility-blue-subtle);
+  --color-utility-blue-border: var(--utility-blue-border);
+  --color-utility-blue-foreground: var(--utility-blue-foreground);
+  --color-utility-blue-solid: var(--utility-blue-solid);
+
+  --color-utility-indigo-subtle: var(--utility-indigo-subtle);
+  --color-utility-indigo-border: var(--utility-indigo-border);
+  --color-utility-indigo-foreground: var(--utility-indigo-foreground);
+  --color-utility-indigo-solid: var(--utility-indigo-solid);
+
+  --color-utility-purple-subtle: var(--utility-purple-subtle);
+  --color-utility-purple-border: var(--utility-purple-border);
+  --color-utility-purple-foreground: var(--utility-purple-foreground);
+  --color-utility-purple-solid: var(--utility-purple-solid);
+
+  --color-utility-fuchsia-subtle: var(--utility-fuchsia-subtle);
+  --color-utility-fuchsia-border: var(--utility-fuchsia-border);
+  --color-utility-fuchsia-foreground: var(--utility-fuchsia-foreground);
+  --color-utility-fuchsia-solid: var(--utility-fuchsia-solid);
+
+  --color-utility-pink-subtle: var(--utility-pink-subtle);
+  --color-utility-pink-border: var(--utility-pink-border);
+  --color-utility-pink-foreground: var(--utility-pink-foreground);
+  --color-utility-pink-solid: var(--utility-pink-solid);
+
+  /* Radius (shadcn scale · base --radius = 10px) */
+  --radius-none: 0px;
+  --radius-sm: calc(var(--radius) - 4px); /* 6px */
+  --radius-md: calc(var(--radius) - 2px); /* 8px */
+  --radius-lg: var(--radius); /* 10px */
+  --radius-xl: calc(var(--radius) + 4px); /* 14px */
+  --radius-full: 9999px;
+
+  /* Shadows & Focus Rings (exact Figma effect styles) */
+  --shadow-2xs: 0 1px 0 0 #0a0d120d;
+  --shadow-xs: 0 1px 2px 0 #0a0d120d;
+  --shadow-sm: 0 1px 3px 0 #0a0d121a, 0 1px 2px -1px #0a0d121a;
+  --shadow-md: 0 4px 6px -1px #0a0d121a, 0 2px 4px -2px #0a0d121a;
+  --shadow-lg: 0 10px 15px -3px #0a0d121a, 0 4px 6px -4px #0a0d121a;
+  --shadow-xl: 0 20px 25px -5px #0a0d121a, 0 8px 10px -6px #0a0d121a;
+  --shadow-focus-ring: 0 0 0 3px #4fafb180;
+  --shadow-focus-destructive: 0 0 0 3px #d92d2033;
+}
+
+/* ==========================================================================
+  Light Theme (Default) — Figma Foundations · Semantic colors · Light (16:3)
+========================================================================== */
+:root {
+  --radius: 0.625rem; /* 10px */
+
+  /* Base */
+  --background: #ffffff;
+  --foreground: #181d27;
+  --body: #414651;
+  --placeholder: #717680;
+
+  /* Brand · Evergreen (Primary) */
+  --primary: #005e60;
+  --primary-foreground: #ffffff;
+  --primary-hover: #004e50;
+  --primary-subtle: #e0f3f3;
+  --primary-subtle-foreground: #004e50;
+
+  /* Brand · Volt (Highlight) */
+  --highlight: #d2ff33;
+  --highlight-foreground: #003133;
+  --highlight-subtle: #f1ffc2;
+  --highlight-subtle-foreground: #4f6600;
+
+  /* Surfaces */
+  --card: #ffffff;
+  --card-foreground: #181d27;
+  --popover: #ffffff;
+  --popover-foreground: #181d27;
+
+  /* Neutral roles */
+  --secondary: #f5f5f5;
+  --secondary-foreground: #181d27;
+  --secondary-hover: #e9eaeb;
+  --muted: #fafafa;
+  --muted-foreground: #535862;
+  --accent: #f5f5f5;
+  --accent-foreground: #181d27;
+  --disabled: #f5f5f5;
+  --disabled-foreground: #a4a7ae;
+
+  /* Status */
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #b42318;
+  --destructive-subtle: #fef3f2;
+  --destructive-subtle-foreground: #b42318;
+
+  --success: #067647;
+  --success-subtle: #ecfdf3;
+  --success-subtle-foreground: #067647;
+
+  --warning: #f79009;
+  --warning-subtle: #fffaeb;
+  --warning-subtle-foreground: #b54708;
+
+  --info: #1570ef;
+  --info-subtle: #eff8ff;
+  --info-subtle-foreground: #175cd3;
+
+  /* Border, ring & overlay */
+  --border: #e9eaeb;
+  --input: #d5d7da;
+  --ring: #005e60;
+  --overlay: #000000b3;
+
+  /* Sidebar */
+  --sidebar: #fafafa;
+  --sidebar-foreground: #414651;
+  --sidebar-primary: #005e60;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #181d27;
+  --sidebar-border: #e9eaeb;
+  --sidebar-ring: #005e60;
+
+  /* Chart 1 → 8 */
+  --chart-1: #0e9384; /* teal */
+  --chart-2: #e04f16; /* orange */
+  --chart-3: #2e90fa; /* blue */
+  --chart-4: #779900; /* volt */
+  --chart-5: #d444f1; /* fuchsia */
+  --chart-6: #079455; /* green */
+  --chart-7: #6172f3; /* indigo */
+  --chart-8: #dd2590; /* pink */
+
+  /* Utility · Light */
+  --utility-gray-subtle: #fafafa;
+  --utility-gray-border: #e9eaeb;
+  --utility-gray-foreground: #414651;
+  --utility-gray-solid: #717680;
+
+  --utility-evergreen-subtle: #e0f3f3;
+  --utility-evergreen-border: #bfe4e4;
+  --utility-evergreen-foreground: #004e50;
+  --utility-evergreen-solid: #4fafb1;
+
+  --utility-volt-subtle: #f1ffc2;
+  --utility-volt-border: #d2ff33;
+  --utility-volt-foreground: #5f7a00;
+  --utility-volt-solid: #9bc700;
+
+  --utility-red-subtle: #fef3f2;
+  --utility-red-border: #fecdca;
+  --utility-red-foreground: #b42318;
+  --utility-red-solid: #f04438;
+
+  --utility-orange-subtle: #fef6ee;
+  --utility-orange-border: #f9dbaf;
+  --utility-orange-foreground: #b93815;
+  --utility-orange-solid: #ef6820;
+
+  --utility-amber-subtle: #fffaeb;
+  --utility-amber-border: #fedf89;
+  --utility-amber-foreground: #b54708;
+  --utility-amber-solid: #f79009;
+
+  --utility-yellow-subtle: #fefbe8;
+  --utility-yellow-border: #feee95;
+  --utility-yellow-foreground: #a15c07;
+  --utility-yellow-solid: #eaaa08;
+
+  --utility-green-subtle: #ecfdf3;
+  --utility-green-border: #abefc6;
+  --utility-green-foreground: #067647;
+  --utility-green-solid: #17b26a;
+
+  --utility-teal-subtle: #f0fdf9;
+  --utility-teal-border: #99f6e0;
+  --utility-teal-foreground: #107569;
+  --utility-teal-solid: #15b79e;
+
+  --utility-sky-subtle: #f0f9ff;
+  --utility-sky-border: #b9e6fe;
+  --utility-sky-foreground: #026aa2;
+  --utility-sky-solid: #0ba5ec;
+
+  --utility-blue-subtle: #eff8ff;
+  --utility-blue-border: #b2ddff;
+  --utility-blue-foreground: #175cd3;
+  --utility-blue-solid: #2e90fa;
+
+  --utility-indigo-subtle: #eef4ff;
+  --utility-indigo-border: #c7d7fe;
+  --utility-indigo-foreground: #3538cd;
+  --utility-indigo-solid: #6172f3;
+
+  --utility-purple-subtle: #f4f3ff;
+  --utility-purple-border: #d9d6fe;
+  --utility-purple-foreground: #5925dc;
+  --utility-purple-solid: #7a5af8;
+
+  --utility-fuchsia-subtle: #fdf4ff;
+  --utility-fuchsia-border: #f6d0fe;
+  --utility-fuchsia-foreground: #9f1ab1;
+  --utility-fuchsia-solid: #d444f1;
+
+  --utility-pink-subtle: #fdf2fa;
+  --utility-pink-border: #fcceee;
+  --utility-pink-foreground: #c11574;
+  --utility-pink-solid: #ee46bc;
+}
+
+/* ==========================================================================
+  Dark Theme — Figma Foundations · Semantic colors · Dark (16:422)
+========================================================================== */
+.dark {
+  /* Base */
+  --background: #0c0e12;
+  --foreground: #f7f7f7;
+  --body: #cecfd2;
+  --placeholder: #85888e;
+
+  /* Brand · Evergreen (Primary) */
+  --primary: #4fafb1;
+  --primary-foreground: #00191a;
+  --primary-hover: #9dd6d6;
+  --primary-subtle: #00191a;
+  --primary-subtle-foreground: #aedddd;
+
+  /* Brand · Volt (Highlight) */
+  --highlight: #d2ff33;
+  --highlight-foreground: #003133;
+  --highlight-subtle: #283300;
+  --highlight-subtle-foreground: #d2ff33;
+
+  /* Surfaces */
+  --card: #13161b;
+  --card-foreground: #f7f7f7;
+  --popover: #22262f;
+  --popover-foreground: #f7f7f7;
+
+  /* Neutral roles */
+  --secondary: #22262f;
+  --secondary-foreground: #f7f7f7;
+  --secondary-hover: #373a41;
+  --muted: #0c0e12;
+  --muted-foreground: #94979c;
+  --accent: #373a41;
+  --accent-foreground: #f7f7f7;
+  --disabled: #22262f;
+  --disabled-foreground: #94979c;
+
+  /* Status */
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+  --destructive-hover: #b42318;
+  --destructive-subtle: #55160c;
+  --destructive-subtle-foreground: #fda29b;
+
+  --success: #067647;
+  --success-subtle: #053321;
+  --success-subtle-foreground: #75e0a7;
+
+  --warning: #fdb022;
+  --warning-subtle: #4e1d09;
+  --warning-subtle-foreground: #fec84b;
+
+  --info: #1570ef;
+  --info-subtle: #102a56;
+  --info-subtle-foreground: #84caff;
+
+  /* Border, ring & overlay */
+  --border: #22262f;
+  --input: #373a41;
+  --ring: #9dd6d6;
+  --overlay: #000000b3;
+
+  /* Sidebar */
+  --sidebar: #13161b;
+  --sidebar-foreground: #cecfd2;
+  --sidebar-primary: #13161b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #22262f;
+  --sidebar-accent-foreground: #f7f7f7;
+  --sidebar-border: #22262f;
+  --sidebar-ring: #9dd6d6;
+
+  /* Chart 1 → 8 */
+  --chart-1: #0e9384; /* teal */
+  --chart-2: #e04f16; /* orange */
+  --chart-3: #2e90fa; /* blue */
+  --chart-4: #779900; /* volt */
+  --chart-5: #d444f1; /* fuchsia */
+  --chart-6: #079455; /* green */
+  --chart-7: #6172f3; /* indigo */
+  --chart-8: #dd2590; /* pink */
+
+  /* Utility · Dark */
+  --utility-gray-subtle: #0c0e12;
+  --utility-gray-border: #22262f;
+  --utility-gray-foreground: #cecfd2;
+  --utility-gray-solid: #94979c;
+
+  --utility-evergreen-subtle: #00191a;
+  --utility-evergreen-border: #003f41;
+  --utility-evergreen-foreground: #aedddd;
+  --utility-evergreen-solid: #9dd6d6;
+
+  --utility-volt-subtle: #283300;
+  --utility-volt-border: #4f6600;
+  --utility-volt-foreground: #c8ff08;
+  --utility-volt-solid: #b6eb00;
+
+  --utility-red-subtle: #55160c;
+  --utility-red-border: #912018;
+  --utility-red-foreground: #fda29b;
+  --utility-red-solid: #f97066;
+
+  --utility-orange-subtle: #511c10;
+  --utility-orange-border: #932f19;
+  --utility-orange-foreground: #f7b27a;
+  --utility-orange-solid: #f38744;
+
+  --utility-amber-subtle: #4e1d09;
+  --utility-amber-border: #93370d;
+  --utility-amber-foreground: #fec84b;
+  --utility-amber-solid: #fdb022;
+
+  --utility-yellow-subtle: #542c0d;
+  --utility-yellow-border: #854a0e;
+  --utility-yellow-foreground: #fde272;
+  --utility-yellow-solid: #fac515;
+
+  --utility-green-subtle: #053321;
+  --utility-green-border: #085d3a;
+  --utility-green-foreground: #75e0a7;
+  --utility-green-solid: #47cd89;
+
+  --utility-teal-subtle: #0a2926;
+  --utility-teal-border: #125d56;
+  --utility-teal-foreground: #5fe9d0;
+  --utility-teal-solid: #2ed3b7;
+
+  --utility-sky-subtle: #062c41;
+  --utility-sky-border: #065986;
+  --utility-sky-foreground: #7cd4fd;
+  --utility-sky-solid: #36bffa;
+
+  --utility-blue-subtle: #102a56;
+  --utility-blue-border: #1849a9;
+  --utility-blue-foreground: #84caff;
+  --utility-blue-solid: #53b1fd;
+
+  --utility-indigo-subtle: #1f235b;
+  --utility-indigo-border: #2d31a6;
+  --utility-indigo-foreground: #a4bcfd;
+  --utility-indigo-solid: #8098f9;
+
+  --utility-purple-subtle: #27115f;
+  --utility-purple-border: #4a1fb8;
+  --utility-purple-foreground: #bdb4fe;
+  --utility-purple-solid: #9b8afb;
+
+  --utility-fuchsia-subtle: #47104c;
+  --utility-fuchsia-border: #821890;
+  --utility-fuchsia-foreground: #eeaafd;
+  --utility-fuchsia-solid: #e478fa;
+
+  --utility-pink-subtle: #4e0d30;
+  --utility-pink-border: #9e165f;
+  --utility-pink-foreground: #faa7e0;
+  --utility-pink-solid: #f670c7;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-body;
+  }
+}
