@@ -2,7 +2,9 @@ import { z } from 'zod'
 
 export const RoleSchema = z.enum(['SystemAdmin', 'Buyer', 'Supplier'])
 
-export const WorkspaceRoleSchema = z.enum(['Buyer', 'Supplier'])
+export const WorkspaceRoleSchema = z.enum(['SystemAdmin', 'Buyer', 'Supplier'])
+
+export const RegisterRoleSchema = z.enum(['Buyer', 'Supplier'])
 
 export const UserSchema = z.object({
   id: z.string(),
@@ -32,7 +34,7 @@ export const RegisterInputSchema = z.object({
   fullName: z.string().trim().min(1, 'Full name is required'),
   username: z.string().trim().min(2, 'Username must be at least 2 characters'),
   email: z.email('Please enter a valid work email'),
-  role: WorkspaceRoleSchema,
+  role: RegisterRoleSchema,
   password: z.string().min(6, 'Password must be at least 6 characters'),
 })
 
@@ -42,6 +44,7 @@ export const LoginSearchSchema = z.object({
 
 export type Role = z.infer<typeof RoleSchema>
 export type WorkspaceRole = z.infer<typeof WorkspaceRoleSchema>
+export type RegisterRole = z.infer<typeof RegisterRoleSchema>
 export type User = z.infer<typeof UserSchema>
 export type AuthTokens = z.infer<typeof AuthTokensSchema>
 export type AuthSession = z.infer<typeof AuthSessionSchema>

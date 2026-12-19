@@ -5,7 +5,7 @@ import { CheckCircle2, UserPlus } from "lucide-react";
 import { useAppForm, type SelectOption } from "@/components/ui/form";
 import {
   RegisterInputSchema,
-  type WorkspaceRole,
+  type RegisterRole,
 } from "@/features/auth/schemas/authSchemas";
 
 const ACCOUNT_TYPE_OPTIONS: ReadonlyArray<SelectOption> = [
@@ -21,7 +21,7 @@ export function RegisterForm() {
       fullName: "",
       username: "",
       email: "",
-      role: "Buyer" as WorkspaceRole,
+      role: "Buyer" as RegisterRole,
       password: "",
     },
     validators: {
@@ -39,7 +39,7 @@ export function RegisterForm() {
           Create an account
         </h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Request access to the OrderTrack logistics platform.
+          Request access to the Application logistics platform.
         </p>
       </div>
 

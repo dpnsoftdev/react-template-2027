@@ -15,6 +15,7 @@ import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/
 import { Route as Authenticated403RouteImport } from './routes/_authenticated/403'
 import { Route as AuthenticatedBuyerRouteImport } from './routes/_authenticated/buyer'
 import { Route as AuthenticatedSupplierRouteImport } from './routes/_authenticated/supplier'
+import { Route as AuthenticatedSystemAdminRouteImport } from './routes/_authenticated/system-admin'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicRegisterRouteImport } from './routes/_public/register'
 import { Route as PublicUiGuideRouteImport } from './routes/_public/ui-guide'
@@ -27,6 +28,7 @@ import { Route as AuthenticatedSupplierIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedSupplierFulfillmentRouteImport } from './routes/_authenticated/supplier/fulfillment'
 import { Route as AuthenticatedSupplierOverviewRouteImport } from './routes/_authenticated/supplier/overview'
 import { Route as AuthenticatedSupplierShipmentsRouteImport } from './routes/_authenticated/supplier/shipments'
+import { Route as AuthenticatedSystemAdminSupplierManagementRouteImport } from './routes/_authenticated/system-admin/supplier-management'
 import { Route as AuthenticatedBuyerTemplatesCustomRouteImport } from './routes/_authenticated/buyer/templates/custom'
 import { Route as AuthenticatedBuyerTemplatesStandardRouteImport } from './routes/_authenticated/buyer/templates/standard'
 
@@ -58,6 +60,12 @@ const AuthenticatedSupplierRoute = AuthenticatedSupplierRouteImport.update({
   path: '/supplier',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedSystemAdminRoute =
+  AuthenticatedSystemAdminRouteImport.update({
+    id: '/system-admin',
+    path: '/system-admin',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const PublicLoginRoute = PublicLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -126,6 +134,12 @@ const AuthenticatedSupplierShipmentsRoute =
     path: '/shipments',
     getParentRoute: () => AuthenticatedSupplierRoute,
   } as any)
+const AuthenticatedSystemAdminSupplierManagementRoute =
+  AuthenticatedSystemAdminSupplierManagementRouteImport.update({
+    id: '/supplier-management',
+    path: '/supplier-management',
+    getParentRoute: () => AuthenticatedSystemAdminRoute,
+  } as any)
 const AuthenticatedBuyerTemplatesCustomRoute =
   AuthenticatedBuyerTemplatesCustomRouteImport.update({
     id: '/templates/custom',
@@ -144,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/403': typeof Authenticated403Route
   '/buyer': typeof AuthenticatedBuyerRouteWithChildren
   '/supplier': typeof AuthenticatedSupplierRouteWithChildren
+  '/system-admin': typeof AuthenticatedSystemAdminRouteWithChildren
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
   '/ui-guide': typeof PublicUiGuideRoute
@@ -154,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/supplier/fulfillment': typeof AuthenticatedSupplierFulfillmentRoute
   '/supplier/overview': typeof AuthenticatedSupplierOverviewRoute
   '/supplier/shipments': typeof AuthenticatedSupplierShipmentsRoute
+  '/system-admin/supplier-management': typeof AuthenticatedSystemAdminSupplierManagementRoute
   '/buyer/': typeof AuthenticatedBuyerIndexRoute
   '/supplier/': typeof AuthenticatedSupplierIndexRoute
   '/buyer/templates/custom': typeof AuthenticatedBuyerTemplatesCustomRoute
@@ -162,6 +178,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
   '/403': typeof Authenticated403Route
+  '/system-admin': typeof AuthenticatedSystemAdminRouteWithChildren
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
   '/ui-guide': typeof PublicUiGuideRoute
@@ -172,6 +189,7 @@ export interface FileRoutesByTo {
   '/supplier/fulfillment': typeof AuthenticatedSupplierFulfillmentRoute
   '/supplier/overview': typeof AuthenticatedSupplierOverviewRoute
   '/supplier/shipments': typeof AuthenticatedSupplierShipmentsRoute
+  '/system-admin/supplier-management': typeof AuthenticatedSystemAdminSupplierManagementRoute
   '/buyer': typeof AuthenticatedBuyerIndexRoute
   '/supplier': typeof AuthenticatedSupplierIndexRoute
   '/buyer/templates/custom': typeof AuthenticatedBuyerTemplatesCustomRoute
@@ -184,6 +202,7 @@ export interface FileRoutesById {
   '/_authenticated/403': typeof Authenticated403Route
   '/_authenticated/buyer': typeof AuthenticatedBuyerRouteWithChildren
   '/_authenticated/supplier': typeof AuthenticatedSupplierRouteWithChildren
+  '/_authenticated/system-admin': typeof AuthenticatedSystemAdminRouteWithChildren
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
   '/_public/ui-guide': typeof PublicUiGuideRoute
@@ -195,6 +214,7 @@ export interface FileRoutesById {
   '/_authenticated/supplier/fulfillment': typeof AuthenticatedSupplierFulfillmentRoute
   '/_authenticated/supplier/overview': typeof AuthenticatedSupplierOverviewRoute
   '/_authenticated/supplier/shipments': typeof AuthenticatedSupplierShipmentsRoute
+  '/_authenticated/system-admin/supplier-management': typeof AuthenticatedSystemAdminSupplierManagementRoute
   '/_authenticated/buyer/': typeof AuthenticatedBuyerIndexRoute
   '/_authenticated/supplier/': typeof AuthenticatedSupplierIndexRoute
   '/_authenticated/buyer/templates/custom': typeof AuthenticatedBuyerTemplatesCustomRoute
@@ -207,6 +227,7 @@ export interface FileRouteTypes {
     | '/403'
     | '/buyer'
     | '/supplier'
+    | '/system-admin'
     | '/login'
     | '/register'
     | '/ui-guide'
@@ -217,6 +238,7 @@ export interface FileRouteTypes {
     | '/supplier/fulfillment'
     | '/supplier/overview'
     | '/supplier/shipments'
+    | '/system-admin/supplier-management'
     | '/buyer/'
     | '/supplier/'
     | '/buyer/templates/custom'
@@ -225,6 +247,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/403'
+    | '/system-admin'
     | '/login'
     | '/register'
     | '/ui-guide'
@@ -235,6 +258,7 @@ export interface FileRouteTypes {
     | '/supplier/fulfillment'
     | '/supplier/overview'
     | '/supplier/shipments'
+    | '/system-admin/supplier-management'
     | '/buyer'
     | '/supplier'
     | '/buyer/templates/custom'
@@ -246,6 +270,7 @@ export interface FileRouteTypes {
     | '/_authenticated/403'
     | '/_authenticated/buyer'
     | '/_authenticated/supplier'
+    | '/_authenticated/system-admin'
     | '/_public/login'
     | '/_public/register'
     | '/_public/ui-guide'
@@ -257,6 +282,7 @@ export interface FileRouteTypes {
     | '/_authenticated/supplier/fulfillment'
     | '/_authenticated/supplier/overview'
     | '/_authenticated/supplier/shipments'
+    | '/_authenticated/system-admin/supplier-management'
     | '/_authenticated/buyer/'
     | '/_authenticated/supplier/'
     | '/_authenticated/buyer/templates/custom'
@@ -310,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/supplier'
       fullPath: '/supplier'
       preLoaderRoute: typeof AuthenticatedSupplierRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/system-admin': {
+      id: '/_authenticated/system-admin'
+      path: '/system-admin'
+      fullPath: '/system-admin'
+      preLoaderRoute: typeof AuthenticatedSystemAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_public/login': {
@@ -396,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSupplierShipmentsRouteImport
       parentRoute: typeof AuthenticatedSupplierRoute
     }
+    '/_authenticated/system-admin/supplier-management': {
+      id: '/_authenticated/system-admin/supplier-management'
+      path: '/supplier-management'
+      fullPath: '/system-admin/supplier-management'
+      preLoaderRoute: typeof AuthenticatedSystemAdminSupplierManagementRouteImport
+      parentRoute: typeof AuthenticatedSystemAdminRoute
+    }
     '/_authenticated/buyer/templates/custom': {
       id: '/_authenticated/buyer/templates/custom'
       path: '/templates/custom'
@@ -457,10 +497,26 @@ const AuthenticatedSupplierRouteWithChildren =
     AuthenticatedSupplierRouteChildren,
   )
 
+interface AuthenticatedSystemAdminRouteChildren {
+  AuthenticatedSystemAdminSupplierManagementRoute: typeof AuthenticatedSystemAdminSupplierManagementRoute
+}
+
+const AuthenticatedSystemAdminRouteChildren: AuthenticatedSystemAdminRouteChildren =
+  {
+    AuthenticatedSystemAdminSupplierManagementRoute:
+      AuthenticatedSystemAdminSupplierManagementRoute,
+  }
+
+const AuthenticatedSystemAdminRouteWithChildren =
+  AuthenticatedSystemAdminRoute._addFileChildren(
+    AuthenticatedSystemAdminRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
   Authenticated403Route: typeof Authenticated403Route
   AuthenticatedBuyerRoute: typeof AuthenticatedBuyerRouteWithChildren
   AuthenticatedSupplierRoute: typeof AuthenticatedSupplierRouteWithChildren
+  AuthenticatedSystemAdminRoute: typeof AuthenticatedSystemAdminRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
@@ -468,6 +524,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   Authenticated403Route: Authenticated403Route,
   AuthenticatedBuyerRoute: AuthenticatedBuyerRouteWithChildren,
   AuthenticatedSupplierRoute: AuthenticatedSupplierRouteWithChildren,
+  AuthenticatedSystemAdminRoute: AuthenticatedSystemAdminRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 

@@ -260,7 +260,7 @@
   --overlay: #000000b3;
 
   /* Sidebar */
-  --sidebar: #fafafa;
+  --sidebar: var(--primary);
   --sidebar-foreground: #414651;
   --sidebar-primary: #005e60;
   --sidebar-primary-foreground: #ffffff;

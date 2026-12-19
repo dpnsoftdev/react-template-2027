@@ -322,7 +322,7 @@ function NavLeafItem({ item, pathname }: { item: NavItem; pathname: string }) {
 function AppSidebar({
   title = "Vernova Ops",
   description,
-  surface = "default",
+  surface = "primary",
   collapsible = "icon",
   navGroups = DEFAULT_NAV_GROUPS,
   footerItems = DEFAULT_FOOTER_ITEMS,
@@ -385,7 +385,7 @@ function AppSidebar({
                 className={cn(
                   "truncate text-xs leading-tight",
                   surface === "primary"
-                    ? "text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_72%,transparent))"
+                    ? "text-sidebar-primary-foreground/72"
                     : "text-muted-foreground",
                 )}
               >
@@ -458,14 +458,14 @@ function AppSidebar({
                 className={cn(
                   "min-w-0 flex-1 group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:gap-0 [&>div]:group-data-[collapsible=icon]:hidden",
                   surface === "primary" &&
-                    "[&>div>span:first-child]:text-sidebar-primary-foreground [&>div>span:last-child]:text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_72%,transparent))",
+                    "[&>div>span:first-child]:text-sidebar-primary-foreground [&>div>span:nth-child(2)]:text-sidebar-primary-foreground/72",
                 )}
               >
                 <Avatar
                   size="md"
                   className={cn(
                     surface === "primary" &&
-                      "border-sidebar-border bg-sidebar-accent",
+                      "border-transparent bg-sidebar-primary-foreground",
                   )}
                 >
                   {user.avatarUrl && (
@@ -474,7 +474,7 @@ function AppSidebar({
                   <AvatarFallback
                     className={cn(
                       surface === "primary" &&
-                        "bg-sidebar-accent text-sidebar-primary-foreground",
+                        "bg-sidebar-primary-foreground text-sidebar-primary",
                     )}
                   >
                     {initials}
@@ -487,7 +487,7 @@ function AppSidebar({
                 className={cn(
                   "ml-auto size-4 shrink-0 group-data-[collapsible=icon]:hidden",
                   surface === "primary"
-                    ? "text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_72%,transparent))"
+                    ? "text-sidebar-primary-foreground/72"
                     : "text-muted-foreground",
                 )}
               />

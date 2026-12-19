@@ -1,6 +1,9 @@
 import type { Role, User, WorkspaceRole } from '@/features/auth/schemas/authSchemas'
 
-export type DefaultRoleRoute = '/buyer/overview' | '/supplier/overview'
+export type DefaultRoleRoute =
+  | '/system-admin/supplier-management'
+  | '/buyer/overview'
+  | '/supplier/overview'
 
 export function isTokenExpired(expiresAt?: number | null): boolean {
   if (expiresAt === undefined || expiresAt === null) {
@@ -31,5 +34,12 @@ export function getDefaultRouteByRole(role: Role): DefaultRoleRoute {
 }
 
 export function getDefaultWorkspaceByRole(role: Role): WorkspaceRole {
-  return role === 'Supplier' ? 'Supplier' : 'Buyer'
+  switch (role) {
+    case 'SystemAdmin':
+      return 'SystemAdmin'
+    case 'Supplier':
+      return 'Supplier'
+    case 'Buyer':
+      return 'Buyer'
+  }
 }

@@ -315,7 +315,7 @@ function SidebarTrigger({
       size="icon-sm"
       className={cn(
         "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-sidebar-ring/50",
-        "group-data-[surface=primary]:text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_80%,transparent)) group-data-[surface=primary]:hover:bg-sidebar-accent group-data-[surface=primary]:hover:text-sidebar-primary-foreground",
+        "group-data-[surface=primary]:text-sidebar-primary-foreground/80 group-data-[surface=primary]:hover:bg-sidebar-accent group-data-[surface=primary]:hover:text-sidebar-primary-foreground",
         className,
       )}
       onClick={(event) => {
@@ -471,7 +471,7 @@ function SidebarGroupLabel({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear select-none group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 group-data-[surface=primary]:text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_72%,transparent)) focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+          "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear select-none group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 group-data-[surface=primary]:text-sidebar-primary-foreground/72 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
           className,
         ),
       },
@@ -559,7 +559,7 @@ const sidebarMenuButtonVariants = cva(
     "peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-left text-sm text-sidebar-foreground ring-sidebar-ring outline-hidden transition-[width,height,padding,colors] select-none",
     "group-has-data-[sidebar=menu-action]/menu-item:pr-8",
     "group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
-    "group-data-[surface=primary]:text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_80%,transparent))",
+    "group-data-[surface=primary]:text-sidebar-primary-foreground/80 group-data-[surface=primary]:hover:text-sidebar-primary-foreground",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
     "active:bg-sidebar-accent active:text-sidebar-accent-foreground",
@@ -678,7 +678,7 @@ function SidebarMenuBadge({ className, ...props }: SidebarMenuBadgeProps) {
       data-sidebar="menu-badge"
       className={cn(
         "pointer-events-none absolute right-1.5 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-secondary px-1.5 text-xs font-medium text-secondary-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-3.5 peer-data-[size=sm]/menu-button:top-1",
-        "group-data-[surface=primary]:bg-sidebar-accent group-data-[surface=primary]:text-sidebar-primary-foreground",
+        "group-data-[surface=primary]:bg-sidebar-primary-foreground/15 group-data-[surface=primary]:text-sidebar-primary-foreground",
         className,
       )}
       {...props}
@@ -773,7 +773,7 @@ function SidebarMenuSubButton({
       {
         className: cn(
           "flex min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors select-none group-data-[collapsible=icon]:hidden",
-          "group-data-[surface=primary]:text-(--sidebar-primary-muted-foreground,color-mix(in_oklab,var(--sidebar-primary-foreground)_80%,transparent))",
+          "group-data-[surface=primary]:text-sidebar-primary-foreground/80 group-data-[surface=primary]:hover:text-sidebar-primary-foreground",
           "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground",
           "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
           "data-[size=md]:h-8 data-[size=md]:text-sm data-[size=sm]:h-7 data-[size=sm]:text-xs",

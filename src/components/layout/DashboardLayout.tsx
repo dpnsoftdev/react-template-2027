@@ -31,9 +31,22 @@ const WORKSPACE_OPTIONS: ReadonlyArray<{
   label: string;
   value: WorkspaceRole;
 }> = [
+  { label: "System Admin UI", value: "SystemAdmin" },
   { label: "Buyer UI", value: "Buyer" },
   { label: "Supplier UI", value: "Supplier" },
 ];
+
+const WORKSPACE_HOME_BY_ROLE: Record<WorkspaceRole, NavRoutePath> = {
+  SystemAdmin: "/system-admin/supplier-management",
+  Buyer: "/buyer/overview",
+  Supplier: "/supplier/overview",
+};
+
+const WORKSPACE_LABEL_BY_ROLE: Record<WorkspaceRole, string> = {
+  SystemAdmin: "System Admin",
+  Buyer: "Buyer",
+  Supplier: "Supplier",
+};
 
 function formatSegmentLabel(segment: string): string {
   return segment
@@ -125,7 +138,7 @@ function buildHeaderBreadcrumbs(
   }
 
   const fallbackItems: AppHeaderBreadcrumbItem[] = [
-    { label: `${workspace} Portal`, to: workspaceHome },
+    { label: `${WORKSPACE_LABEL_BY_ROLE[workspace]} Portal`, to: workspaceHome },
   ];
 
   if (pathname === "/403") {
@@ -133,7 +146,10 @@ function buildHeaderBreadcrumbs(
     return fallbackItems;
   }
 
-  const workspacePrefix = `/${workspace.toLowerCase()}`;
+  const workspacePrefix =
+    workspace === "SystemAdmin"
+      ? "/system-admin"
+      : `/${workspace.toLowerCase()}`;
   const remainingPath = pathname.startsWith(workspacePrefix)
     ? pathname.slice(workspacePrefix.length)
     : pathname;
@@ -163,14 +179,18 @@ export function DashboardLayout() {
     : user?.role === "Supplier"
       ? "Supplier"
       : "Buyer";
-  const workspaceHome: NavRoutePath =
-    currentWorkspace === "Buyer" ? "/buyer/overview" : "/supplier/overview";
+  const workspaceHome: NavRoutePath = WORKSPACE_HOME_BY_ROLE[currentWorkspace];
 
   useEffect(() => {
     if (!isSystemAdmin) {
       return;
     }
     if (
+      location.pathname.startsWith("/system-admin") &&
+      activeWorkspace !== "SystemAdmin"
+    ) {
+      switchWorkspace("SystemAdmin");
+    } else if (
       location.pathname.startsWith("/supplier") &&
       activeWorkspace !== "Supplier"
     ) {
@@ -226,7 +246,7 @@ export function DashboardLayout() {
       },
     });
     void navigate({
-      to: nextWorkspace === "Buyer" ? "/buyer/overview" : "/supplier/overview",
+      to: WORKSPACE_HOME_BY_ROLE[nextWorkspace],
     });
   };
 
@@ -247,15 +267,15 @@ export function DashboardLayout() {
   return (
     <SidebarProvider className="bg-muted font-sans text-foreground">
       <AppSidebar
-        title="OrderTrack"
-        description={`${currentWorkspace} Portal`}
+        title="Application"
+        description={`${WORKSPACE_LABEL_BY_ROLE[currentWorkspace]} Portal`}
         navGroups={navGroups}
         user={sidebarUser}
       />
 
       <SidebarInset className="min-w-0 bg-muted">
         <AppHeader
-          badge={{ label: "OrderTrack", to: workspaceHome }}
+          badge={{ label: "Application", to: workspaceHome }}
           breadcrumbs={headerBreadcrumbs}
           workspace={currentWorkspace}
           workspaceOptions={WORKSPACE_OPTIONS}

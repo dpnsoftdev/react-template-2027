@@ -12,6 +12,7 @@ import {
 import type { WorkspaceRole } from "@/features/auth";
 
 export type NavRoutePath =
+  | "/system-admin/supplier-management"
   | "/buyer/overview"
   | "/buyer/orders"
   | "/buyer/tracking"
@@ -40,6 +41,18 @@ export interface NavGroup {
 }
 
 export const NAV_GROUPS_BY_ROLE: Record<WorkspaceRole, NavGroup[]> = {
+  SystemAdmin: [
+    {
+      label: "System Administration",
+      items: [
+        {
+          label: "Supplier Management",
+          to: "/system-admin/supplier-management",
+          icon: Building2,
+        },
+      ],
+    },
+  ],
   Buyer: [
     {
       label: "Buyer Portal",
