@@ -5,6 +5,7 @@ import {
   SupplierManagementView,
   supplierQueries,
   supplierSearchSchema,
+  type Supplier,
   type SupplierFilters,
 } from "@/features/suppliers";
 
@@ -22,17 +23,27 @@ function SupplierManagementPage() {
     });
   };
 
+  const handleRowClick = (supplier: Supplier) => {
+    void navigate({
+      to: "/system-admin/supplier-management/external-user",
+      search: {
+        sapVendorId: supplier.sapVendorId,
+      },
+    });
+  };
+
   return (
     <SupplierManagementView
       response={data}
       filters={search}
       onFiltersChange={handleFiltersChange}
+      onRowClick={handleRowClick}
     />
   );
 }
 
 export const Route = createFileRoute(
-  "/_authenticated/system-admin/supplier-management",
+  "/_authenticated/system-admin/supplier-management/",
 )({
   validateSearch: supplierSearchSchema,
   loaderDeps: ({ search }) => search,

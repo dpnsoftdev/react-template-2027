@@ -1,17 +1,54 @@
 export {
+  fetchSupplierExternalUsers,
+  saveSupplierExternalUser,
+  supplierExternalUserQueries,
+  toggleSupplierExternalUserActivation,
+  updateSupplierExternalUserStatus,
+  type SaveSupplierExternalUserPayload,
+  type UpdateSupplierExternalUserStatusPayload,
+} from "@/features/suppliers/api/supplierExternalUserQueries";
+export {
   fetchSuppliers,
+  saveSupplier,
   SUPPLIERS_ENDPOINT,
   supplierQueries,
+  toggleSupplierActivation,
+  updateSupplierDelayFocus,
   updateSupplierStatus,
   USE_MOCK_SUPPLIERS,
+  type SaveSupplierPayload,
+  type UpdateSupplierDelayFocusPayload,
   type UpdateSupplierStatusPayload,
 } from "@/features/suppliers/api/supplierQueries";
+export {
+  SupplierExternalUserView,
+  type SupplierExternalUserViewProps,
+} from "@/features/suppliers/components/SupplierExternalUserView";
 export {
   SupplierManagementView,
   type SupplierManagementViewProps,
 } from "@/features/suppliers/components/SupplierManagementView";
 export {
+  EscalationContactSchema,
+  SupplierExternalUserEditFormSchema,
+  SupplierExternalUserListResponseSchema,
+  SupplierExternalUserSchema,
+  supplierExternalUserSearchSchema,
+  SupplierExternalUserSortFieldSchema,
+  SupplierExternalUserSummarySchema,
+  SupplierExternalUserSupplierInfoSchema,
+  type EscalationContact,
+  type SupplierExternalUser,
+  type SupplierExternalUserEditFormValues,
+  type SupplierExternalUserFilters,
+  type SupplierExternalUserListResponse,
+  type SupplierExternalUserSortField,
+  type SupplierExternalUserSummary,
+  type SupplierExternalUserSupplierInfo,
+} from "@/features/suppliers/schemas/supplierExternalUserSchemas";
+export {
   SortDirectionSchema,
+  SupplierEditFormSchema,
   SupplierListResponseSchema,
   SupplierPaginationSchema,
   SupplierSchema,
@@ -21,6 +58,7 @@ export {
   SupplierSummarySchema,
   type SortDirection,
   type Supplier,
+  type SupplierEditFormValues,
   type SupplierFilters,
   type SupplierListResponse,
   type SupplierPagination,

@@ -79,6 +79,7 @@ function DialogContent({
   children,
   size = "md",
   showCloseButton = true,
+  initialFocus = false,
   ...props
 }: DialogContentProps) {
   const baseClassName = dialogContentVariants({ size });
@@ -89,6 +90,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         data-size={size ?? "md"}
+        initialFocus={initialFocus}
         className={
           typeof className === "function"
             ? (state) => cn(baseClassName, className(state))

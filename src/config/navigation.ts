@@ -6,6 +6,7 @@ import {
   MapPin,
   ShoppingBag,
   Truck,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -13,6 +14,7 @@ import type { WorkspaceRole } from "@/features/auth";
 
 export type NavRoutePath =
   | "/system-admin/supplier-management"
+  | "/system-admin/internal-user"
   | "/buyer/overview"
   | "/buyer/orders"
   | "/buyer/tracking"
@@ -49,6 +51,11 @@ export const NAV_GROUPS_BY_ROLE: Record<WorkspaceRole, NavGroup[]> = {
           label: "Supplier Management",
           to: "/system-admin/supplier-management",
           icon: Building2,
+        },
+        {
+          label: "Internal User Management",
+          to: "/system-admin/internal-user",
+          icon: Users,
         },
       ],
     },

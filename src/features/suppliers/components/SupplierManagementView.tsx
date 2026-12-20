@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   useTable,
@@ -14,14 +14,18 @@ import {
 } from "@/components/ui/data-table";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupIcon } from "@/components/ui/input-group";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   supplierQueries,
+  updateSupplierDelayFocus,
   updateSupplierStatus,
 } from "@/features/suppliers/api/supplierQueries";
+import { SupplierEditDialog } from "@/features/suppliers/components/SupplierEditDialog";
 import {
   createSupplierColumns,
   supplierTableFeatures,
-} from "@/features/suppliers/components/columns";
+} from "@/features/suppliers/components/supplierVendorColumns";
 import {
   SupplierSortFieldSchema,
   type Supplier,
@@ -34,6 +38,7 @@ export interface SupplierManagementViewProps {
   response: SupplierListResponse;
   filters: SupplierFilters;
   onFiltersChange: (next: Partial<SupplierFilters>) => void;
+  onRowClick?: (supplier: Supplier) => void;
 }
 
 interface KpiCardItem {
@@ -45,8 +50,10 @@ export function SupplierManagementView({
   response,
   filters,
   onFiltersChange,
+  onRowClick,
 }: SupplierManagementViewProps) {
   const queryClient = useQueryClient();
+  const [editingSupplier, setEditingSupplier] = useState<Supplier | null>(null);
 
   const statusMutation = useMutation({
     mutationFn: updateSupplierStatus,
@@ -56,6 +63,22 @@ export function SupplierManagementView({
       });
     },
   });
+
+  const delayFocusMutation = useMutation({
+    mutationFn: updateSupplierDelayFocus,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({
+        queryKey: supplierQueries.all(),
+      });
+    },
+  });
+
+  const handleToggleDelayFocus = (
+    supplier: Supplier,
+    nextDelayFocus: boolean,
+  ) => {
+    delayFocusMutation.mutate({ id: supplier.id, delayFocus: nextDelayFocus });
+  };
 
   const handleToggleStatus = (
     supplier: Supplier,
@@ -67,13 +90,25 @@ export function SupplierManagementView({
   const columns = useMemo(
     () =>
       createSupplierColumns({
+        onToggleDelayFocus: handleToggleDelayFocus,
         onToggleStatus: handleToggleStatus,
+        onView: onRowClick,
+        onEdit: (supplier) => setEditingSupplier(supplier),
+        togglingDelayFocusSupplierId: delayFocusMutation.isPending
+          ? delayFocusMutation.variables?.id
+          : null,
         togglingSupplierId: statusMutation.isPending
           ? statusMutation.variables?.id
           : null,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [statusMutation.isPending, statusMutation.variables?.id],
+    [
+      delayFocusMutation.isPending,
+      delayFocusMutation.variables?.id,
+      onRowClick,
+      statusMutation.isPending,
+      statusMutation.variables?.id,
+    ],
   );
 
   const paginationState: PaginationState = useMemo(
@@ -139,7 +174,7 @@ export function SupplierManagementView({
         { label: "Active", value: response.summary.activeSuppliers },
         { label: "Inactive", value: response.summary.inactiveSuppliers },
         {
-          label: "Total Supplier User",
+          label: "Total Active Supplier User",
           value: response.summary.totalSupplierUsers,
         },
       ];
@@ -169,24 +204,44 @@ export function SupplierManagementView({
           Supplier Management
         </h1>
 
-        <InputGroup className="w-full max-w-xs sm:w-72">
-          <InputGroupIcon>
-            <Search aria-hidden="true" />
-          </InputGroupIcon>
-          <Input
-            type="search"
-            value={filters.search ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              onFiltersChange({
-                search: value || undefined,
-                page: 1,
-              });
-            }}
-            placeholder="Search by name, Code"
-            aria-label="Search suppliers by name or code"
-          />
-        </InputGroup>
+        <div className="flex flex-wrap items-center gap-4">
+          <Label
+            htmlFor="exceptional-supplier-filter"
+            className="cursor-pointer gap-2"
+          >
+            <Switch
+              id="exceptional-supplier-filter"
+              size="md"
+              checked={Boolean(filters.exceptionalSupplier)}
+              onCheckedChange={(checked) => {
+                onFiltersChange({
+                  exceptionalSupplier: checked ? true : undefined,
+                  page: 1,
+                });
+              }}
+            />
+            <span>Exceptional Supplier</span>
+          </Label>
+
+          <InputGroup className="w-full max-w-xs sm:w-72">
+            <InputGroupIcon>
+              <Search aria-hidden="true" />
+            </InputGroupIcon>
+            <Input
+              type="search"
+              value={filters.search ?? ""}
+              onChange={(event) => {
+                const value = event.target.value;
+                onFiltersChange({
+                  search: value || undefined,
+                  page: 1,
+                });
+              }}
+              placeholder="Search by name, Code"
+              aria-label="Search suppliers by name or code"
+            />
+          </InputGroup>
+        </div>
       </DataTableToolbar>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -207,13 +262,21 @@ export function SupplierManagementView({
 
       <DataTable
         table={table}
+        onRowClick={onRowClick}
         emptyState="No suppliers matched your search criteria."
       >
-        <DataTablePagination
-          table={table}
-          pageSizeOptions={[10, 20, 50]}
-        />
+        <DataTablePagination table={table} pageSizeOptions={[10, 20, 50]} />
       </DataTable>
+
+      <SupplierEditDialog
+        supplier={editingSupplier}
+        open={Boolean(editingSupplier)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setEditingSupplier(null);
+          }
+        }}
+      />
     </div>
   );
 }

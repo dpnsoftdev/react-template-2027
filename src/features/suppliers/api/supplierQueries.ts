@@ -4,6 +4,7 @@ import {
   SupplierListResponseSchema,
   SupplierSchema,
   type Supplier,
+  type SupplierEditFormValues,
   type SupplierFilters,
   type SupplierListResponse,
   type SupplierSortField,
@@ -26,11 +27,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Acme Supplies Ltd.",
     sapVendorId: "0001048291",
     vat: "0312456789",
-    region: "VN",
+    country: "Vietnam",
+    commodityTier1: "Electronics",
+    commodityTier2: "PCB Assemblies",
+    delayFocus: true,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Ho Chi Minh City, VN",
     representative: "contact@acmesupplies.vn",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 5,
   },
   {
@@ -38,11 +43,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Atlas Supply Co.",
     sapVendorId: "0001048292",
     vat: "9028432",
-    region: "NA",
+    country: "United States",
+    commodityTier1: "Mechanical",
+    commodityTier2: "Precision Machining",
+    delayFocus: false,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Boston, MA, US",
     representative: "atlas.supply@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 4,
   },
   {
@@ -50,11 +59,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Rhine Parts GmbH",
     sapVendorId: "0001048293",
     vat: "1292304",
-    region: "EU",
+    country: "Germany",
+    commodityTier1: "Mechanical",
+    commodityTier2: "Bearings & Seals",
+    delayFocus: true,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Berlin, Germany",
     representative: "rhine.parts@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 3,
   },
   {
@@ -62,11 +75,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Deccan Supply Ltd",
     sapVendorId: "0001048294",
     vat: "4932805",
-    region: "IND",
+    country: "India",
+    commodityTier1: "Raw Materials",
+    commodityTier2: "Aluminum Extrusions",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Pune, India",
     representative: "deccan.supply@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 4,
   },
   {
@@ -74,11 +91,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Lumiere Trade SAS",
     sapVendorId: "0001048295",
     vat: "093284032",
-    region: "EU",
+    country: "France",
+    commodityTier1: "Electronics",
+    commodityTier2: "Optical Sensors",
+    delayFocus: false,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Lyon, France",
     representative: "lumiere.trade@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 2,
   },
   {
@@ -86,11 +107,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Cedar Works Inc.",
     sapVendorId: "0001048296",
     vat: "02942-30",
-    region: "NA",
+    country: "United States",
+    commodityTier1: "Packaging",
+    commodityTier2: "Protective Crates",
+    delayFocus: true,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Austin, TX, US",
     representative: "cedar.works@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 3,
   },
   {
@@ -98,11 +123,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Aravalli Parts Ltd",
     sapVendorId: "0001048297",
     vat: "234-0923",
-    region: "IND",
+    country: "India",
+    commodityTier1: "Fasteners",
+    commodityTier2: "Industrial Hardware",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "INACTIVE",
     manufacturingLocation: "Delhi, India",
     representative: "aravalli.parts@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 2,
   },
   {
@@ -110,11 +139,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Alba Materials SRL",
     sapVendorId: "0001048298",
     vat: "3294872398",
-    region: "EU",
+    country: "Italy",
+    commodityTier1: "Raw Materials",
+    commodityTier2: "Engineered Polymers",
+    delayFocus: true,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Milan, Italy",
     representative: "alba.materials@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 4,
   },
   {
@@ -122,11 +155,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Solana Supply SL",
     sapVendorId: "0001048299",
     vat: "59834503",
-    region: "EU",
+    country: "Spain",
+    commodityTier1: "Electrical",
+    commodityTier2: "Wire Harnesses",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Madrid, Spain",
     representative: "solana.supply@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 3,
   },
   {
@@ -134,11 +171,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Cascadia Parts Inc.",
     sapVendorId: "0001048300",
     vat: "1209843A",
-    region: "NA",
+    country: "United States",
+    commodityTier1: "Mechanical",
+    commodityTier2: "Sheet Metal Fabrication",
+    delayFocus: false,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Seattle, WA, US",
     representative: "cascadia.parts@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 5,
   },
   {
@@ -146,11 +187,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Konkan Trade Ltd",
     sapVendorId: "0001048301",
     vat: "3290423",
-    region: "IND",
+    country: "India",
+    commodityTier1: "Chemicals",
+    commodityTier2: "Industrial Coatings",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "INACTIVE",
     manufacturingLocation: "Mumbai, India",
     representative: "konkan.trade@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 2,
   },
   {
@@ -158,11 +203,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Clover Supply Ltd",
     sapVendorId: "0001048302",
     vat: "123049823094",
-    region: "EU",
+    country: "Ireland",
+    commodityTier1: "Electronics",
+    commodityTier2: "Power Supplies",
+    delayFocus: true,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Dublin, Ireland",
     representative: "clover.supply@example.com",
-    lastModifiedTime: "2024-08-07 14:23:50 UTC",
+    lastLogin: "2024-08-07 14:23:50 UTC",
     userCount: 4,
   },
   {
@@ -170,11 +219,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Mekong Precision Co.",
     sapVendorId: "0001048303",
     vat: "0315902841",
-    region: "VN",
+    country: "Vietnam",
+    commodityTier1: "Mechanical",
+    commodityTier2: "CNC Turning",
+    delayFocus: false,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Da Nang, VN",
     representative: "ops@mekongprecision.vn",
-    lastModifiedTime: "2024-08-06 09:15:10 UTC",
+    lastLogin: "2024-08-06 09:15:10 UTC",
     userCount: 3,
   },
   {
@@ -182,11 +235,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Nordic Components AB",
     sapVendorId: "0001048304",
     vat: "SE5568029140",
-    region: "EU",
+    country: "Sweden",
+    commodityTier1: "Automation",
+    commodityTier2: "Actuators & Drives",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Gothenburg, Sweden",
     representative: "nordic.comp@example.com",
-    lastModifiedTime: "2024-08-05 16:40:22 UTC",
+    lastLogin: "2024-08-05 16:40:22 UTC",
     userCount: 3,
   },
   {
@@ -194,11 +251,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Red River Logistics JSC",
     sapVendorId: "0001048305",
     vat: "0108392014",
-    region: "VN",
+    country: "Vietnam",
+    commodityTier1: "Logistics",
+    commodityTier2: "Freight & Warehousing",
+    delayFocus: true,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Ha Noi, VN",
     representative: "admin@redriverlogistics.vn",
-    lastModifiedTime: "2024-08-05 11:05:44 UTC",
+    lastLogin: "2024-08-05 11:05:44 UTC",
     userCount: 4,
   },
   {
@@ -206,11 +267,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Pacific Rim Metals Pte",
     sapVendorId: "0001048306",
     vat: "SG201849201K",
-    region: "APAC",
+    country: "Singapore",
+    commodityTier1: "Raw Materials",
+    commodityTier2: "Specialty Alloys",
+    delayFocus: false,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Jurong, Singapore",
     representative: "sales@pacificrimmetals.sg",
-    lastModifiedTime: "2024-08-04 08:52:19 UTC",
+    lastLogin: "2024-08-04 08:52:19 UTC",
     userCount: 3,
   },
   {
@@ -218,11 +283,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Summit Industrial Corp.",
     sapVendorId: "0001048307",
     vat: "84-2938401",
-    region: "NA",
+    country: "United States",
+    commodityTier1: "Fasteners",
+    commodityTier2: "Structural Bolts",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "INACTIVE",
     manufacturingLocation: "Denver, CO, US",
     representative: "summit.ind@example.com",
-    lastModifiedTime: "2024-08-03 18:12:00 UTC",
+    lastLogin: "2024-08-03 18:12:00 UTC",
     userCount: 2,
   },
   {
@@ -230,11 +299,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Vinh Phuong Packaging Ltd.",
     sapVendorId: "0001048308",
     vat: "0309482716",
-    region: "VN",
+    country: "Vietnam",
+    commodityTier1: "Packaging",
+    commodityTier2: "Corrugated Cartons",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Binh Duong, VN",
     representative: "info@vinhphuongpack.vn",
-    lastModifiedTime: "2024-08-03 10:30:12 UTC",
+    lastLogin: "2024-08-03 10:30:12 UTC",
     userCount: 5,
   },
   {
@@ -242,11 +315,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Kyoto Automation KK",
     sapVendorId: "0001048309",
     vat: "JP4010001928",
-    region: "APAC",
+    country: "Japan",
+    commodityTier1: "Automation",
+    commodityTier2: "Robotics & PLC",
+    delayFocus: true,
+    exceptionalSupplier: true,
     status: "ACTIVE",
     manufacturingLocation: "Kyoto, Japan",
     representative: "kyoto.auto@example.com",
-    lastModifiedTime: "2024-08-02 13:47:05 UTC",
+    lastLogin: "2024-08-02 13:47:05 UTC",
     userCount: 3,
   },
   {
@@ -254,11 +331,15 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
     name: "Danube Engineering Kft",
     sapVendorId: "0001048310",
     vat: "HU24918273",
-    region: "EU",
+    country: "Hungary",
+    commodityTier1: "Electrical",
+    commodityTier2: "Control Panels",
+    delayFocus: false,
+    exceptionalSupplier: false,
     status: "ACTIVE",
     manufacturingLocation: "Budapest, Hungary",
     representative: "danube.eng@example.com",
-    lastModifiedTime: "2024-08-01 07:19:33 UTC",
+    lastLogin: "2024-08-01 07:19:33 UTC",
     userCount: 3,
   },
 ];
@@ -266,6 +347,14 @@ const INITIAL_MOCK_SUPPLIERS: readonly Supplier[] = [
 let mockSuppliersStore: Supplier[] = INITIAL_MOCK_SUPPLIERS.map((supplier) => ({
   ...supplier,
 }));
+
+export function getMockSupplierBySapVendorId(
+  sapVendorId: string,
+): Supplier | undefined {
+  return mockSuppliersStore.find(
+    (supplier) => supplier.sapVendorId === sapVendorId,
+  );
+}
 
 function getComparableValue(
   supplier: Supplier,
@@ -305,6 +394,7 @@ export async function fetchSuppliers(
         page: filters.page,
         pageSize: filters.pageSize,
         search: filters.search,
+        exceptionalSupplier: filters.exceptionalSupplier,
         sortBy: filters.sortBy,
         sortDir: filters.sortDir,
       },
@@ -315,6 +405,10 @@ export async function fetchSuppliers(
   const normalizedQuery = filters.search?.trim().toLowerCase();
 
   const filtered = mockSuppliersStore.filter((supplier) => {
+    if (filters.exceptionalSupplier && !supplier.exceptionalSupplier) {
+      return false;
+    }
+
     if (!normalizedQuery) {
       return true;
     }
@@ -324,7 +418,9 @@ export async function fetchSuppliers(
       supplier.name,
       supplier.sapVendorId,
       supplier.vat,
-      supplier.region,
+      supplier.country,
+      supplier.commodityTier1 ?? "",
+      supplier.commodityTier2 ?? "",
       supplier.manufacturingLocation ?? "",
       supplier.representative ?? "",
     ]
@@ -375,11 +471,6 @@ export async function updateSupplierStatus(
     return SupplierSchema.parse(response);
   }
 
-  const nowUtc = new Date()
-    .toISOString()
-    .replace("T", " ")
-    .replace(/\.\d{3}Z$/, " UTC");
-
   let updatedSupplier: Supplier | undefined;
   mockSuppliersStore = mockSuppliersStore.map((supplier) => {
     if (supplier.id !== payload.id) {
@@ -388,7 +479,6 @@ export async function updateSupplierStatus(
     updatedSupplier = {
       ...supplier,
       status: payload.status,
-      lastModifiedTime: nowUtc,
     };
     return updatedSupplier;
   });
@@ -398,6 +488,68 @@ export async function updateSupplierStatus(
   }
 
   return SupplierSchema.parse(updatedSupplier);
+}
+
+export interface UpdateSupplierDelayFocusPayload {
+  id: string;
+  delayFocus: boolean;
+}
+
+export async function updateSupplierDelayFocus(
+  payload: UpdateSupplierDelayFocusPayload,
+): Promise<Supplier> {
+  if (!USE_MOCK_SUPPLIERS) {
+    const response = await http.patch<unknown, unknown>(
+      `${SUPPLIERS_ENDPOINT}/${payload.id}/delay-focus`,
+      { delayFocus: payload.delayFocus },
+    );
+    return SupplierSchema.parse(response);
+  }
+
+  let updatedSupplier: Supplier | undefined;
+  mockSuppliersStore = mockSuppliersStore.map((supplier) => {
+    if (supplier.id !== payload.id) {
+      return supplier;
+    }
+    updatedSupplier = {
+      ...supplier,
+      delayFocus: payload.delayFocus,
+    };
+    return updatedSupplier;
+  });
+
+  if (!updatedSupplier) {
+    throw new Error(`Supplier "${payload.id}" not found`);
+  }
+
+  return SupplierSchema.parse(updatedSupplier);
+}
+
+export interface SaveSupplierPayload {
+  id: string;
+  data: SupplierEditFormValues;
+}
+
+export async function saveSupplier(
+  payload: SaveSupplierPayload,
+): Promise<void> {
+  if (USE_MOCK_SUPPLIERS) {
+    return;
+  }
+
+  await http.put(`${SUPPLIERS_ENDPOINT}/${payload.id}`, payload.data);
+}
+
+export async function toggleSupplierActivation(
+  payload: UpdateSupplierStatusPayload,
+): Promise<void> {
+  if (USE_MOCK_SUPPLIERS) {
+    return;
+  }
+
+  await http.patch(`${SUPPLIERS_ENDPOINT}/${payload.id}/status`, {
+    status: payload.status,
+  });
 }
 
 export const supplierQueries = {

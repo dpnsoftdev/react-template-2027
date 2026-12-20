@@ -65,7 +65,7 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
   }
   return Boolean(
     target.closest(
-      'button, a, input, select, textarea, [role="checkbox"], [role="button"], [role="menuitem"], [data-slot="checkbox"]',
+      'button, a, input, select, textarea, [role="checkbox"], [role="switch"], [role="button"], [role="menuitem"], [data-slot="checkbox"], [data-slot="switch"]',
     ),
   );
 }
