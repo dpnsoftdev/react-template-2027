@@ -53,7 +53,7 @@ export const NAV_GROUPS_BY_ROLE: Record<WorkspaceRole, NavGroup[]> = {
           icon: Building2,
         },
         {
-          label: "Internal User Management",
+          label: "Internal User",
           to: "/system-admin/internal-user",
           icon: Users,
         },

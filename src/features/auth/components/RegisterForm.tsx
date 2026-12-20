@@ -1,61 +1,68 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2, UserPlus } from "lucide-react";
 
 import { useAppForm, type SelectOption } from "@/components/ui/form";
-import {
-  RegisterInputSchema,
-  type RegisterRole,
-} from "@/features/auth/schemas/authSchemas";
+import { Label } from "@/components/ui/label";
+import { AuthSplitLayout } from "@/features/auth/components/AuthSplitLayout";
+import { RequestAccessInputSchema } from "@/features/auth/schemas/authSchemas";
 
-const ACCOUNT_TYPE_OPTIONS: ReadonlyArray<SelectOption> = [
+const USER_ROLE_OPTIONS: ReadonlyArray<SelectOption> = [
+  { label: "Key User", value: "Key User" },
+  { label: "System Admin", value: "System Admin" },
   { label: "Buyer", value: "Buyer" },
   { label: "Supplier", value: "Supplier" },
+  { label: "Viewer", value: "Viewer" },
+];
+
+const USER_GROUP_OPTIONS: ReadonlyArray<SelectOption> = [
+  { label: "BHT Engineering", value: "BHT Engineering" },
+  { label: "Supply Chain Operations", value: "Supply Chain Operations" },
+  { label: "Procurement", value: "Procurement" },
+  { label: "Quality Assurance", value: "Quality Assurance" },
+  { label: "Logistics", value: "Logistics" },
+];
+
+const MANUFACTURING_SITE_OPTIONS: ReadonlyArray<SelectOption> = [
+  { label: "Plant A - Houston", value: "Plant A - Houston" },
+  { label: "Plant B - Greenville", value: "Plant B - Greenville" },
+  { label: "Plant C - Schenectady", value: "Plant C - Schenectady" },
+  { label: "Plant D - Monterrey", value: "Plant D - Monterrey" },
 ];
 
 export function RegisterForm() {
-  const [submitted, setSubmitted] = useState(false);
-
   const form = useAppForm({
     defaultValues: {
-      fullName: "",
-      username: "",
-      email: "",
-      role: "Buyer" as RegisterRole,
-      password: "",
+      userSso: "",
+      userRole: "",
+      userGroup: "",
+      manufacturingSite: "",
     },
     validators: {
-      onSubmit: RegisterInputSchema,
+      onSubmit: RequestAccessInputSchema,
     },
-    onSubmit: async () => {
-      setSubmitted(true);
+    onSubmit: async ({ value }) => {
+      // Collect validated inputs; no further action until request access flow is decided.
+      void value;
+      return;
     },
   });
 
   return (
-    <div className="rounded-xl border border-border bg-card p-8 text-card-foreground shadow-md">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Create an account
-        </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
-          Request access to the Application logistics platform.
-        </p>
-      </div>
-
-      {submitted ? (
-        <div
-          role="status"
-          className="mb-5 flex items-start gap-2.5 rounded-lg border border-utility-green-border bg-success-subtle px-3.5 py-3 text-sm text-success-subtle-foreground"
-        >
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span>
-            Access request recorded. You can sign in using one of the demo
-            accounts while approval is pending.
-          </span>
-        </div>
-      ) : null}
-
+    <AuthSplitLayout
+      activeTab="register"
+      title="Request Access"
+      subtitle="For internal users"
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            className="font-medium text-foreground underline underline-offset-2 transition-colors hover:text-primary"
+          >
+            Login
+          </Link>
+        </>
+      }
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -65,90 +72,90 @@ export function RegisterForm() {
         className="space-y-4"
         noValidate
       >
-        <form.AppField name="fullName">
-          {(field) => (
-            <field.TextField
-              id="register-name"
-              label="Full Name"
-              type="text"
-              autoComplete="name"
-              placeholder="Alex Morgan"
-              required
-            />
-          )}
-        </form.AppField>
+        <div className="flex flex-col gap-4 sm:grid sm:grid-cols-[max-content_minmax(0,1fr)] sm:items-start sm:gap-x-6 sm:gap-y-4">
+          <div className="flex flex-col gap-1.5 sm:contents">
+            <Label
+              htmlFor="request-access-sso"
+              className="text-xs font-medium whitespace-nowrap text-muted-foreground sm:pt-2.5"
+            >
+              User SSO
+            </Label>
+            <form.AppField name="userSso">
+              {(field) => (
+                <field.TextField
+                  id="request-access-sso"
+                  type="text"
+                  autoComplete="username"
+                  placeholder="Enter your SSO"
+                  fieldClassName="min-w-0"
+                />
+              )}
+            </form.AppField>
+          </div>
 
-        <form.AppField name="username">
-          {(field) => (
-            <field.TextField
-              id="register-username"
-              label="Username"
-              type="text"
-              autoComplete="username"
-              placeholder="alex.morgan"
+          <div className="flex flex-col gap-1.5 sm:contents">
+            <Label
               required
-            />
-          )}
-        </form.AppField>
+              className="text-xs font-medium whitespace-nowrap text-muted-foreground sm:pt-2.5"
+            >
+              User Role
+            </Label>
+            <form.AppField name="userRole">
+              {(field) => (
+                <field.SelectField
+                  placeholder="Choose one"
+                  options={USER_ROLE_OPTIONS}
+                  fieldClassName="min-w-0"
+                />
+              )}
+            </form.AppField>
+          </div>
 
-        <form.AppField name="email">
-          {(field) => (
-            <field.TextField
-              id="register-email"
-              label="Work Email"
-              type="email"
-              autoComplete="email"
-              placeholder="alex@company.com"
+          <div className="flex flex-col gap-1.5 sm:contents">
+            <Label
               required
-            />
-          )}
-        </form.AppField>
+              className="text-xs font-medium whitespace-nowrap text-muted-foreground sm:pt-2.5"
+            >
+              User Group
+            </Label>
+            <form.AppField name="userGroup">
+              {(field) => (
+                <field.SelectField
+                  placeholder="Choose one"
+                  options={USER_GROUP_OPTIONS}
+                  fieldClassName="min-w-0"
+                />
+              )}
+            </form.AppField>
+          </div>
 
-        <form.AppField name="role">
-          {(field) => (
-            <field.SelectField
-              label="Account Type"
-              placeholder="Select an account type"
-              options={ACCOUNT_TYPE_OPTIONS}
-              required
-            />
-          )}
-        </form.AppField>
+          <div className="flex flex-col gap-1.5 sm:contents">
+            <Label className="text-xs font-medium whitespace-nowrap text-muted-foreground sm:pt-2.5">
+              Manufacturing Site
+            </Label>
+            <form.AppField name="manufacturingSite">
+              {(field) => (
+                <field.SelectField
+                  placeholder="Choose one"
+                  options={MANUFACTURING_SITE_OPTIONS}
+                  fieldClassName="min-w-0"
+                />
+              )}
+            </form.AppField>
+          </div>
+        </div>
 
-        <form.AppField name="password">
-          {(field) => (
-            <field.TextField
-              id="register-password"
-              label="Password"
-              type="password"
-              autoComplete="new-password"
-              placeholder="Create a strong password"
-              required
-            />
-          )}
-        </form.AppField>
-
-        <form.AppForm>
-          <form.SubmitButton
-            size="lg"
-            className="w-full"
-            loadingText="Creating account..."
-          >
-            <UserPlus aria-hidden="true" />
-            <span>Create Account</span>
-          </form.SubmitButton>
-        </form.AppForm>
+        <div className="flex justify-end pt-2">
+          <form.AppForm>
+            <form.SubmitButton
+              className="w-full sm:w-auto sm:min-w-[136px]"
+              loadingText="Sending..."
+            >
+              Send Request
+            </form.SubmitButton>
+          </form.AppForm>
+        </div>
       </form>
-
-      <p className="mt-6 text-center text-sm text-muted-foreground">
-        Already have an account?{" "}
-        <Link
-          to="/login"
-          className="font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Back to Sign In
-        </Link>
-      </p>
-    </div>
+    </AuthSplitLayout>
   );
 }

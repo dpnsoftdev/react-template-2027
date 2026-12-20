@@ -30,6 +30,18 @@ export const LoginInputSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 })
 
+export const InternalLoginInputSchema = z.object({
+  userSso: z.string().trim().min(1, 'User SSO is required'),
+  password: z.string().min(1, 'Password is required'),
+})
+
+export const RequestAccessInputSchema = z.object({
+  userSso: z.string().trim().min(1, 'User SSO is required'),
+  userRole: z.string().trim().min(1, 'User Role is required'),
+  userGroup: z.string().trim().min(1, 'User Group is required'),
+  manufacturingSite: z.string().trim().optional(),
+})
+
 export const RegisterInputSchema = z.object({
   fullName: z.string().trim().min(1, 'Full name is required'),
   username: z.string().trim().min(2, 'Username must be at least 2 characters'),
@@ -49,5 +61,7 @@ export type User = z.infer<typeof UserSchema>
 export type AuthTokens = z.infer<typeof AuthTokensSchema>
 export type AuthSession = z.infer<typeof AuthSessionSchema>
 export type LoginInput = z.infer<typeof LoginInputSchema>
+export type InternalLoginInput = z.infer<typeof InternalLoginInputSchema>
+export type RequestAccessInput = z.infer<typeof RequestAccessInputSchema>
 export type RegisterInput = z.infer<typeof RegisterInputSchema>
 export type LoginSearch = z.infer<typeof LoginSearchSchema>
